@@ -589,7 +589,7 @@ The boxes closed until 14 Nov 2026 are in [`docs/planning/01-5-to-14-nov-2026.md
 - [ ] **The screens' review on the phone** (the log, 11 Nov 2026): the caps screen's first row beside the sisters'; the sentence's two voices; a tile's bars level on the phone's own width; the editor (the segments, the one-off's row and its dates on their own page, Save above the keyboard, the bin); a cap's sheet (the pencil, the last periods); «At a glance» with a cap over, in Italian.
 - [ ] **The first run on the phone** (the log, 12 Nov 2026, «The first run reviewed with the family's»): a run that makes caps on a launcher that takes the pin request, with the notifications not yet allowed: the five steps on TalkBack, «Continue» on the amounts and on the card's page once placed, the card's page and the reminder's sliding in; then a run with a card already placed (four steps).
 - [ ] **«The other caps» on the phone** (the log, 14 Nov 2026): «In words» at 2×2, 3×2 and 4×2 with the row on, beside a sister's ring card of the same size (the ring the same); a touch on a cap of the row opens its numpad, on the count the app; the row at the phone's own text size, and in Italian.
-- [ ] **The cards' finishes on the phone** (the log, 1 Dec 2026): each finish on «At a glance» four-by-one and «List» four-by-two, on a colour, on Light and Dark and at 60%; the mark for today on the ring (a gap, not a patch) and on a bar; the glass's thread following the launcher's corner; the settings' four tiles. After the review (the log, 1 Dec 2026, «The finishes reviewed»): the aurora on green, terracotta and ochre, told from Glow at a glance; the glass's thread with no seam where its three pieces meet; a card under 50% opacity, the same finish, thinner; the tiles in one row.
+- [x] **The cards' finishes on the phone** (the log, 1 Dec 2026): each finish on «At a glance» four-by-one and «List» four-by-two, on a colour, on Light and Dark and at 60%; the mark for today on the ring (a gap, not a patch) and on a bar; the glass's thread following the launcher's corner; the settings' four tiles. After the review (the log, 1 Dec 2026, «The finishes reviewed»): the aurora on green, terracotta and ochre, told from Glow at a glance; the glass's thread with no seam where its three pieces meet; a card under 50% opacity, the same finish, thinner; the tiles in one row. Done by the owner on 1 Dec 2026 (the log, «The finishes checked on the phone»).
 - [ ] **Later, not scheduled: «Erase older spends»** (owner, 7 Nov 2026), §11 «Later — Erasing older spends», to build after 1.0 in a session of its own.
 
 ---
@@ -761,3 +761,22 @@ still keeps 3:1 under the cap the text's two inks set, on the aurora's lights to
 now says so on every colour a finish paints (`GroundPainterTest`; the ADR said it, nothing
 pinned it). ADR 0003, decision 14, as it now is; §7; the phone's box in «Open» says what to
 look at again.
+
+### 1 Dec 2026 — The finishes checked on the phone (owner)
+
+**Where it comes from.** The owner, on the APK of commit `51c80c3` (PR #20), after the same
+review was tried on the family's first app and replicated on each of the others: "I did all the
+checks named, for all the apps. You can close all the phone test items".
+
+**What was named for Tetto.** The box's own checks (each finish on «At a glance» and on «List»,
+the mark for today on the ring and on a bar, the thread on the launcher's corner, the four
+tiles), the review's four (the aurora on green, terracotta and ochre, told from Glow; the
+thread with no seam where its three pieces meet; a card under 50% opacity; the tiles in one
+row) and one of Tetto's own: the amber bar of a cap ahead of its days, on a terracotta card with
+Aurora. The box in «Open» is ticked.
+
+**The plan is not archived.** The owner also asked to archive the plans that had passed their
+threshold, on a report of mine that this one had. The report was wrong: it set the whole file,
+about 95 KB, against the ~80 KB that «How it is made» sets for the log alone, which is under
+15 KB (`sed -n '/^### Log since/,$p' PLANNING.md | wc -c`). Nothing is archived, and the owner
+is told.
