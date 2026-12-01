@@ -111,6 +111,11 @@
     <string name="widget_opacity_full">Solid</string>
     <string name="widget_opacity_transparent">See-through</string>
     <string name="widget_opacity_percent">%1$d%%</string>
+    <string name="widget_config_finish">Finish</string>
+    <string name="widget_finish_flat">Flat</string>
+    <string name="widget_finish_glow">Glow</string>
+    <string name="widget_finish_glass">Glass</string>
+    <string name="widget_finish_aurora">Aurora</string>
     <string name="widget_config_caps">Caps</string>
     <string name="widget_config_all_caps">Every cap</string>
     <string name="widget_config_all_caps_note">In your order, as many as the card holds; the rest counted.</string>

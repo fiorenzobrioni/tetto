@@ -142,6 +142,39 @@ home screen is bound to its receiver's class name. A new card wears the app's co
 family's violet (the nearest of the colours to the icon's indigo; the owner chose it over a new
 indigo), and so does a card never configured; the colours are seven, with the family's ochre.
 
+14. **A finish over the ground** (amendment of 1 Dec 2026, owner, for the whole family: "less
+    flat, livelier, keeping a premium, clean design", the finishes tried on the phone first on the
+    step counter's cards). A card's ground can be finished, per card, on any ground: **flat** (the
+    default, and every card placed before), **Glow** (a light in the upper-left corner, fuller in
+    colour, over a ground that deepens toward the lower right: the launcher icon's light, made a
+    source), **Glass** (light from above, a one-dp thread along the top edge; along the foot,
+    dark, on a light card) or **Aurora** (two hues washed in from opposite corners). Each has a
+    shape of its own, so the four are told apart at a glance, on the card and in the settings.
+
+    - **Computed, never a table.** `finishedGround` (`:core:designsystem`, `WidgetFinish.kt`;
+      `WidgetFinish` is the look's, in `:core:model`) moves the card's colour in OKLCH and brings
+      it back into sRGB by chroma, so one rule serves the seven colours, both dresses' surfaces
+      and the wallpaper's colours. Every colour painted keeps the text's two inks at 4.6:1 or
+      more and moves the card by 0.06 or more in OKLab (`WidgetFinishTest`). The figure that says
+      "over" is display-sized and keeps 3:1 under the same cap (white at 6.8:1 leaves the over
+      ink at 3.9:1 or more on the seven colours). Aurora's turns stay off yellow-olive, and a
+      white or dark card's tints take the dress's own hue, never grey. The class is
+      `FinishedGround`, not the family's name, because `WidgetGround` is already the look's
+      choice of ground here.
+    - **The mark for today**: on the ring, a bitmap, its gap is now cut through to the ground
+      rather than painted in the card's colour, which on a gradient would be a patch
+      (`RingPainter`); on a bar, built from boxes that cannot cut, a finished card draws the mark
+      without its halo (`WidgetPalette.halo` null), as a see-through card already did.
+    - **Painted** (`GroundPainter`): a `RemoteViews` takes no gradient built at run time. The
+      ground is painted at a quarter of the card's pixels and enlarged by the launcher's
+      filtering (about 110 KB for a four-by-two card, against 1.8 MB at full size); the glass's
+      thread, one pixel sharp, at full size in a strip as tall as the launcher's corner, which it
+      follows. A flat card is painted exactly as before.
+    - The settings offer it as a group of its own after the background: four tiles side by side,
+      each the card's own ground so finished, the name under it (two over two where the text
+      size leaves a tile too narrow). The ink rule (`widgetInk`) does not change: a finish never
+      decides an ink.
+
 ## Consequences
 
 - The merged manifest holds the services Glance and WorkManager declare (as the sisters'):

@@ -100,6 +100,11 @@
     <string name="widget_opacity_full">Pieno</string>
     <string name="widget_opacity_transparent">Trasparente</string>
     <string name="widget_opacity_percent">%1$d%%</string>
+    <string name="widget_config_finish">Finitura</string>
+    <string name="widget_finish_flat">Piatta</string>
+    <string name="widget_finish_glow">Luce</string>
+    <string name="widget_finish_glass">Vetro</string>
+    <string name="widget_finish_aurora">Aurora</string>
     <string name="widget_config_caps">Tetti</string>
     <string name="widget_config_all_caps">Tutti i tetti</string>
     <string name="widget_config_all_caps_note">Nel tuo ordine, quanti ne contiene la scheda; gli altri contati.</string>

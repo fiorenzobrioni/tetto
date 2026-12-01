@@ -3,6 +3,7 @@ package com.callbackdev.tetto.widget
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.callbackdev.tetto.core.model.WidgetCardColor
+import com.callbackdev.tetto.core.model.WidgetFinish
 import com.callbackdev.tetto.core.model.WidgetGround
 import com.callbackdev.tetto.core.model.WidgetLook
 import com.google.common.truth.Truth.assertThat
@@ -55,6 +56,7 @@ class WidgetLookStoreTest {
             ground = WidgetGround.DARK,
             opacityPct = 60,
             cardColor = WidgetCardColor.CLAY,
+            finish = WidgetFinish.GLASS,
             glanceCaps = setOf(3L, 12L),
             wordsCap = 12L,
             showSentence = false,

@@ -81,7 +81,7 @@ What 1.0 will do ([VISION.md](./VISION.md) has the full scope):
   the caps screen opens already shaped to you.
 - 💱 **One currency, any your phone knows**: changing it relabels your amounts and never converts them.
 - 🏠 **Two widgets that never scroll**: «At a glance», one cap on the family's ring card, and
-  «List», your caps as the card's size allows, in violet or six other colours. A touch on a cap opens the numpad over the home
+  «List», your caps as the card's size allows, in violet or six other colours, flat or with a finish (Glow, Glass, Aurora). A touch on a cap opens the numpad over the home
   screen: a spend added without opening the app.
 - ⚡ **Launcher shortcuts**: a long press on the icon, and your first four caps go straight to the numpad.
 - 🌙 **An evening reminder**, if you want one, that stays quiet on a day you already added a spend.

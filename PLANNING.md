@@ -397,6 +397,7 @@ At 115% and 130% text the two-by-two's band grows and its circle stands at 44 dp
 
 - **No scrolling container**: a Glance `Column`/`Row`, never `LazyColumn`. Glance drops the eleventh child of a container silently: caps go in groups of at most five, counted.
 - Inks resolved against the ground the card really has (`widgetInk`, Chiaro's rule), never left to the launcher's day/night resolution. Figures as the launcher's face draws them: Glance cannot ask a `TextView` for tabular figures.
+- **A finish over the ground** (owner, 1 Dec 2026; ADR 0003, decision 14): flat by default, or Glow, Glass or Aurora, per card and on any ground, computed from the card's colour so that the text's inks keep 4.6:1 (`finishedGround`, `WidgetFinishTest`), painted as a bitmap at a quarter of the card's pixels (`GroundPainter`), the glass's thread at full size along the launcher's corner. The ring's mark for today cuts its gap through to the ground; a bar's mark loses its halo on a finished card.
 - A cap over its cap says "over" in words on the card too; never a colour alone.
 - **The amounts hidden** (Phase 6b, a switch per card under «Privacy» in its settings, the real card above as its preview): `CardWords(hidden)` writes no figure anywhere, TalkBack's description included; where a figure stood, where the cap is ("Under its cap", "Ahead of the days", "Over its cap"; "Under", "Ahead", "Over" in a cell's or a slot's room); the names, the dates, the bars and the ring stay. The forms are measured from the words really drawn, so `GlanceFit` is unchanged and the family's ring never retuned; `WidgetFitTest` checks both, `HiddenAmountsTest` finds no amount, the gallery draws `widget-hidden-amounts`.
 - **A one-off** says until when it runs, over too ("forgiven when it ends"); **ended** and chosen for «At a glance», "Ended", "€720 of €800 · on 20 Nov", and what it left or how far over it went; a touch on it opens the numpad over the home screen, which says it has ended and opens Tetto.
@@ -588,6 +589,7 @@ The boxes closed until 14 Nov 2026 are in [`docs/planning/01-5-to-14-nov-2026.md
 - [ ] **The screens' review on the phone** (the log, 11 Nov 2026): the caps screen's first row beside the sisters'; the sentence's two voices; a tile's bars level on the phone's own width; the editor (the segments, the one-off's row and its dates on their own page, Save above the keyboard, the bin); a cap's sheet (the pencil, the last periods); «At a glance» with a cap over, in Italian.
 - [ ] **The first run on the phone** (the log, 12 Nov 2026, «The first run reviewed with the family's»): a run that makes caps on a launcher that takes the pin request, with the notifications not yet allowed: the five steps on TalkBack, «Continue» on the amounts and on the card's page once placed, the card's page and the reminder's sliding in; then a run with a card already placed (four steps).
 - [ ] **«The other caps» on the phone** (the log, 14 Nov 2026): «In words» at 2×2, 3×2 and 4×2 with the row on, beside a sister's ring card of the same size (the ring the same); a touch on a cap of the row opens its numpad, on the count the app; the row at the phone's own text size, and in Italian.
+- [ ] **The cards' finishes on the phone** (the log, 1 Dec 2026): each finish on «At a glance» four-by-one and «List» four-by-two, on a colour, on Light and Dark and at 60%; the mark for today on the ring (a gap, not a patch) and on a bar; the glass's thread following the launcher's corner; the settings' four tiles.
 - [ ] **Later, not scheduled: «Erase older spends»** (owner, 7 Nov 2026), §11 «Later — Erasing older spends», to build after 1.0 in a session of its own.
 
 ---
@@ -673,3 +675,29 @@ in the containers' colours, sat badly with the card's colour). On the first run 
 on the choice group itself: the default card is solid, so nothing shows through it, and the stage
 was a third ground between the page and the card. The widget settings keep their stage, where
 the opacity slider makes it the wallpaper the card thins over.
+
+### 1 Dec 2026 — A finish for the cards' ground (owner)
+
+The owner, for the whole family, after trying the finishes on the step counter's cards: "the
+differences between the finishes show and keep a premium, clean look. Go on and build them in
+the other apps of the suite". Proposed on a design canvas on 30 Nov 2026 (five finishes, three
+kept), reworked after the first phone test (the first Glow and Aurora could hardly be told from
+a flat card), and built here on Tetto's own card.
+
+- `WidgetFinish` in `:core:model`, beside the look's ground, and `finishedGround` in
+  `:core:designsystem` (`WidgetFinish.kt`): the finish computed in OKLCH from the card's colour,
+  the text's inks kept at 4.6:1, every finish moving the card by 0.06 or more in OKLab
+  (`WidgetFinishTest`). `GroundPainter` in `:widget` paints it (the ground at a quarter of the
+  pixels, the glass's thread at full size). `WidgetLook.finish`, stored per card (`finish_<id>`);
+  a card placed before reads as flat, and a new one is flat.
+- What is Tetto's own: the mark for today. On the ring it is now cut through to the ground (a
+  painted halo would be a patch on a gradient); on a bar, made of boxes, a finished card draws it
+  without its halo, as a see-through one did. The figure that says "over" keeps 3:1 (it is
+  display-sized) under the cap white sets. The ground's class is `FinishedGround`, since
+  `WidgetGround` is already the look's choice of ground.
+- The card's settings gain a «Finish» group after the background, four tiles side by side (two
+  over two at a large text size). English: Flat, Glow, Glass, Aurora; Italian: Piatta, Luce,
+  Vetro, Aurora. `WidgetGalleryTest` draws every finish (`widget-finish-*.png`); the store test
+  keeps it.
+
+ADR 0003, decision 14; §7; a box in «Open» for the phone.

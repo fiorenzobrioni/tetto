@@ -13,6 +13,20 @@ enum class WidgetCardColor { BLUE, AZURE, GREEN, TEAL, PLUM, CLAY, OCHRE }
 enum class WidgetGround { LIGHT, DARK, SYSTEM, COLOR }
 
 /**
+ * How a widget card's ground is finished (`docs/adr/0003-widgets.md`, owner, 1 Dec 2026): [FLAT],
+ * the colour alone, as every card was before and every new card still is; or one of three lights
+ * drawn from that colour, on any background the reader picked, each with a shape of its own so
+ * that the four are told apart at a glance, on the card and in the settings' tiles (owner,
+ * 1 Dec 2026, on the phone: the first Glow and Aurora "can hardly be told from the solid"):
+ *
+ * - [GLOW], a light in the upper-left corner, fuller in colour, over a ground that deepens away
+ *   from it toward the lower right: the light of the launcher icon's ground, made a source;
+ * - [GLASS], light from above and a thread of light along the top edge, a pane;
+ * - [AURORA], two hues washed in from opposite corners, the liveliest.
+ */
+enum class WidgetFinish { FLAT, GLOW, GLASS, AURORA }
+
+/**
  * One card's look and content, chosen in its settings and kept per card (PLANNING.md §5, the
  * `widgets` file, not backed up: a restore renews the cards' ids), so the same card can sit on a
  * home screen twice, dressed twice. The default is a solid card in the app's own colour, the
@@ -21,6 +35,7 @@ enum class WidgetGround { LIGHT, DARK, SYSTEM, COLOR }
  *
  * @property opacityPct the ground's opacity, 0 to 100; the ink never thins with it.
  * @property cardColor kept while another ground is picked, so coming back finds it.
+ * @property finish the light over the ground, on any ground; a new card is flat.
  * @property glanceCaps «List»: the caps it shows, in the reader's order; null for all.
  * @property wordsCap «At a glance»: its cap; null for the one closest to its cap.
  * @property showSentence «At a glance»: «The sentence» under the figure on a tall card (owner,
@@ -38,6 +53,7 @@ data class WidgetLook(
     val ground: WidgetGround = WidgetGround.COLOR,
     val opacityPct: Int = DEFAULT_OPACITY,
     val cardColor: WidgetCardColor = WidgetCardColor.PLUM,
+    val finish: WidgetFinish = WidgetFinish.FLAT,
     val glanceCaps: Set<Long>? = null,
     val wordsCap: Long? = null,
     val showSentence: Boolean = true,

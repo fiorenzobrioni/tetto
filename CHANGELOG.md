@@ -12,6 +12,13 @@ All notable changes to Tetto are documented here. The format follows
 
 ### Added
 
+- **A finish for the cards.** In a card's settings, under its background, choose how it is
+  finished: flat as before, or one of three lights drawn from its own colour. *Glow* is a light in
+  the upper-left corner that falls away into a deeper ground; *Glass* takes the light from above,
+  with a thread of light along the top edge; *Aurora*, the liveliest, washes two hues in from
+  opposite corners. They work on every background, light and dark included, and the words on the
+  card stay as easy to read as on a flat one. A new card is flat.
+
 - The rules behind every cap: a cap's own period (a day, a week, a month from
   the day you choose, or a year); what a period leaves over set aside as a reserve, up to one
   period's cap; an overspend the reserve cannot cover forgiven when the period ends; amounts
