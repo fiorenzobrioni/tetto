@@ -780,3 +780,26 @@ threshold, on a report of mine that this one had. The report was wrong: it set t
 about 95 KB, against the ~80 KB that «How it is made» sets for the log alone, which is under
 15 KB (`sed -n '/^### Log since/,$p' PLANNING.md | wc -c`). Nothing is archived, and the owner
 is told.
+
+### 1 Dec 2026 — The CI goes through Google's mirror, and runs once for a push (owner)
+
+**Where it comes from.** The owner, after two runs in the family stopped the same day on Maven
+Central's 429 before a test had started (Robolectric's Android image on one app, a jar of
+Robolectric's on another): "do those changes, so we close that annoying problem at the root. Do
+it for all the repos". Two changes to the workflows, the same in the family's apps.
+
+**Every Gradle run asks Google's mirror of Maven Central first.**
+`gradle/google-maven-mirror.init.gradle.kts`, written for the cloud sandbox, is copied into
+Gradle's `init.d` by a step of `android-ci.yml` and of `release.yml`, so no command can forget
+it. Tried here before the push: one resolution, refreshed, sent 364 requests to the mirror and
+none to `repo.maven.apache.org`.
+
+**Only `main` runs on a push.** A branch with a pull request open ran twice for every push,
+once for each event, and the two fetched the same jars at the same moment. A branch with no
+pull request is run by hand (`workflow_dispatch`, already there). What changes for a branch's
+APK: the pull request's run builds it, on the branch merged with `main` as it stands. CLAUDE.md
+says both.
+
+**Not this.** The run of `488637c` that failed the same day was another thing, and is not
+touched: `EveningReminderTest` waits in real time for an alarm, five seconds at most, and timed
+out on a busy runner; the same commit's other run was green, and so was the run again.
