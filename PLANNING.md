@@ -415,6 +415,7 @@ At 115% and 130% text the two-by-two's band grows and its circle stands at 44 dp
 - **Midnight**: while a card is placed, one `AlarmManager.set(RTC, next local midnight)`, inexact and **non-wakeup**, armed after every render: delivered when the phone is next awake, which is when someone can see the card. The card's render runs the catch-up first.
 - **Clock, zone, language**: `TIME_SET`, `TIMEZONE_CHANGED`, `LOCALE_CHANGED`, exempt from the implicit-broadcast limits, received in the manifest.
 - **Boot and update**: the system sends the cards their update; the alarm is armed again from it.
+- **A card's own settings**: every choice saved and redrawn at once, by the process and not by the screen (`SettingsWork`), and the card once more as the settings close (ADR 0003, decision 15).
 - Nothing else: no periodic work, no polling, no observer while nothing is shown.
 
 ---
@@ -590,6 +591,7 @@ The boxes closed until 14 Nov 2026 are in [`docs/planning/01-5-to-14-nov-2026.md
 - [ ] **The first run on the phone** (the log, 12 Nov 2026, «The first run reviewed with the family's»): a run that makes caps on a launcher that takes the pin request, with the notifications not yet allowed: the five steps on TalkBack, «Continue» on the amounts and on the card's page once placed, the card's page and the reminder's sliding in; then a run with a card already placed (four steps).
 - [ ] **«The other caps» on the phone** (the log, 14 Nov 2026): «In words» at 2×2, 3×2 and 4×2 with the row on, beside a sister's ring card of the same size (the ring the same); a touch on a cap of the row opens its numpad, on the count the app; the row at the phone's own text size, and in Italian.
 - [x] **The cards' finishes on the phone** (the log, 1 Dec 2026): each finish on «At a glance» four-by-one and «List» four-by-two, on a colour, on Light and Dark and at 60%; the mark for today on the ring (a gap, not a patch) and on a bar; the glass's thread following the launcher's corner; the settings' four tiles. After the review (the log, 1 Dec 2026, «The finishes reviewed»): the aurora on green, terracotta and ochre, told from Glow at a glance; the glass's thread with no seam where its three pieces meet; a card under 50% opacity, the same finish, thinner; the tiles in one row. Done by the owner on 1 Dec 2026 (the log, «The finishes checked on the phone»).
+- [ ] **A card's settings reaching the card, on the phone** (the log, 1 Dec 2026, «A card's settings: the process's work, and settled as they close»): a choice, then «Done» at once; a choice, then back; the opacity dragged, then the home gesture; several choices in a row. Each time the card on the home screen is the one the settings showed last, within a few seconds, with no screen off and on.
 - [ ] **Later, not scheduled: «Erase older spends»** (owner, 7 Nov 2026), §11 «Later — Erasing older spends», to build after 1.0 in a session of its own.
 
 ---
@@ -803,3 +805,28 @@ says both.
 **Not this.** The run of `488637c` that failed the same day was another thing, and is not
 touched: `EveningReminderTest` waits in real time for an alarm, five seconds at most, and timed
 out on a busy runner; the same commit's other run was green, and so was the run again.
+
+### 1 Dec 2026 — A card's settings: the process's work, and settled as they close (owner)
+
+**Where it comes from.** The owner, of the cards of the whole family: "when I change a widget,
+in its size or in its settings (colour, opacity, finish), and leave with Done or with back, it
+does not always update the widget at once. Often I have to wait many seconds, or the wake from
+standby. Is the current redraw code right or not?". Read first in the family's first app,
+against the source of Glance 1.2.0, changed there and tried by the owner on a Samsung S24 Ultra,
+One UI 9.5 ("not instant, but better than before"); then "replicate the fix on the other four
+apps", after a reread of the first that put two things right. What is here is the reread form.
+
+**The save and the redraw are the process's work.** They ran in the settings screen's own scope,
+which ends with the screen: a choice followed at once by «Done» or back could be saved and never
+redrawn, or not saved at all. `SettingsWork` (`TettoWidgets.applyLook`) does the saves one at a
+time, in the order asked; a redraw follows its own save, off the main thread, and no save waits
+for a redraw.
+
+**The card settles as the screen closes.** Nothing redrew it then, so one request that did not
+get through left the card as it was until something else redrew it. It is redrawn once more at
+`onPause` («Done», back, the home gesture), after every save still on its way, if the visit
+changed it.
+
+**Not reached, and said to the owner.** The second or few a new Glance session takes to draw,
+and a resize, which is Glance's own work. `SettingsWorkTest`; ADR 0003, decision 15; §7 «Update
+strategy»; a box in «Open» for the phone. Nothing in the changelog: the cards are not released.
