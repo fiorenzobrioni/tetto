@@ -397,7 +397,7 @@ At 115% and 130% text the two-by-two's band grows and its circle stands at 44 dp
 
 - **No scrolling container**: a Glance `Column`/`Row`, never `LazyColumn`. Glance drops the eleventh child of a container silently: caps go in groups of at most five, counted.
 - Inks resolved against the ground the card really has (`widgetInk`, Chiaro's rule), never left to the launcher's day/night resolution. Figures as the launcher's face draws them: Glance cannot ask a `TextView` for tabular figures.
-- **A finish over the ground** (owner, 1 Dec 2026; ADR 0003, decision 14): flat by default, or Glow, Glass or Aurora, per card and on any ground, computed from the card's colour so that the text's inks keep 4.6:1 (`finishedGround`, `WidgetFinishTest`), painted as a bitmap at a quarter of the card's pixels (`GroundPainter`), the glass's thread at full size along the launcher's corner. The ring's mark for today cuts its gap through to the ground; a bar's mark loses its halo on a finished card.
+- **A finish over the ground** (owner, 1 Dec 2026; ADR 0003, decision 14): flat by default, or Glow, Glass or Aurora, per card and on any ground, computed from the card's colour so that the text's inks keep 4.6:1 (`finishedGround`, `WidgetFinishTest`), painted as a bitmap at a quarter of the card's pixels (`GroundPainter`), the glass's thread at full size along the launcher's corner, carried as its two ends and a stretched sliver of its run. A finish is one picture at every opacity, computed for the inks of the ground at full solidity; a card at no opacity has none. The ring's mark for today cuts its gap through to the ground; a bar's mark loses its halo on a finished card.
 - A cap over its cap says "over" in words on the card too; never a colour alone.
 - **The amounts hidden** (Phase 6b, a switch per card under «Privacy» in its settings, the real card above as its preview): `CardWords(hidden)` writes no figure anywhere, TalkBack's description included; where a figure stood, where the cap is ("Under its cap", "Ahead of the days", "Over its cap"; "Under", "Ahead", "Over" in a cell's or a slot's room); the names, the dates, the bars and the ring stay. The forms are measured from the words really drawn, so `GlanceFit` is unchanged and the family's ring never retuned; `WidgetFitTest` checks both, `HiddenAmountsTest` finds no amount, the gallery draws `widget-hidden-amounts`.
 - **A one-off** says until when it runs, over too ("forgiven when it ends"); **ended** and chosen for «At a glance», "Ended", "€720 of €800 · on 20 Nov", and what it left or how far over it went; a touch on it opens the numpad over the home screen, which says it has ended and opens Tetto.
@@ -589,7 +589,7 @@ The boxes closed until 14 Nov 2026 are in [`docs/planning/01-5-to-14-nov-2026.md
 - [ ] **The screens' review on the phone** (the log, 11 Nov 2026): the caps screen's first row beside the sisters'; the sentence's two voices; a tile's bars level on the phone's own width; the editor (the segments, the one-off's row and its dates on their own page, Save above the keyboard, the bin); a cap's sheet (the pencil, the last periods); «At a glance» with a cap over, in Italian.
 - [ ] **The first run on the phone** (the log, 12 Nov 2026, «The first run reviewed with the family's»): a run that makes caps on a launcher that takes the pin request, with the notifications not yet allowed: the five steps on TalkBack, «Continue» on the amounts and on the card's page once placed, the card's page and the reminder's sliding in; then a run with a card already placed (four steps).
 - [ ] **«The other caps» on the phone** (the log, 14 Nov 2026): «In words» at 2×2, 3×2 and 4×2 with the row on, beside a sister's ring card of the same size (the ring the same); a touch on a cap of the row opens its numpad, on the count the app; the row at the phone's own text size, and in Italian.
-- [ ] **The cards' finishes on the phone** (the log, 1 Dec 2026): each finish on «At a glance» four-by-one and «List» four-by-two, on a colour, on Light and Dark and at 60%; the mark for today on the ring (a gap, not a patch) and on a bar; the glass's thread following the launcher's corner; the settings' four tiles.
+- [ ] **The cards' finishes on the phone** (the log, 1 Dec 2026): each finish on «At a glance» four-by-one and «List» four-by-two, on a colour, on Light and Dark and at 60%; the mark for today on the ring (a gap, not a patch) and on a bar; the glass's thread following the launcher's corner; the settings' four tiles. After the review (the log, 1 Dec 2026, «The finishes reviewed»): the aurora on green, terracotta and ochre, told from Glow at a glance; the glass's thread with no seam where its three pieces meet; a card under 50% opacity, the same finish, thinner; the tiles in one row.
 - [ ] **Later, not scheduled: «Erase older spends»** (owner, 7 Nov 2026), §11 «Later — Erasing older spends», to build after 1.0 in a session of its own.
 
 ---
@@ -701,3 +701,63 @@ a flat card), and built here on Tetto's own card.
   keeps it.
 
 ADR 0003, decision 14; §7; a box in «Open» for the phone.
+
+### 1 Dec 2026 — The finishes reviewed: the aurora two lights, and the small things (owner)
+
+The owner asked for a review of the finishes on the family's first app to have them, Passo ("of
+the code, its correctness and any bugs, and of how the new backgrounds are drawn: whether they
+can be better and more incisive, keeping a premium, clean design"), then to apply it there with
+"every small thing you found, to keep the app premium and cared for in every detail", tried
+that build on the phone ("all fine") and gave the go for the same work on the sisters, each
+checked for what it really has. Tetto's cards wear the family's seven colours, hex for hex, and
+its finishes were the same code under its own names, so every finding held here and was
+measured again on Tetto's own gallery, pixel by pixel against the flat card (OKLab, the content
+left out): **Aurora on green 0.034 over the card** (Glow 0.060, Glass 0.040), the faintest of
+the three where it is called the liveliest, and 0.05 from Glow, the two hardest to tell apart. The cause: from orange
+to green its second corner was the card's own colour made deeper, where sRGB has no fuller
+green or ochre to give, so there the aurora was Glow with a tint. What changed:
+
+- **Aurora, two lights.** From red to green one corner turns (away from olive, a green's as far
+  as a sea blue; a terracotta's toward amber, where a red has room before olive, rather than to
+  a rose no warm card has) and the other is the card's own colour as a light, fuller and as
+  light as the inks allow: Glow's source, in the opposite corner. An aurora deepens nothing,
+  since depth in the lower right is Glow's own shape (a deeper second corner was tried first on
+  Passo and stood nearer to Glow than before). On green and terracotta it now stands 0.10 from
+  Glow where it stood 0.05, and 0.043 and 0.052 from the flat card (0.034 and 0.047). The violet, the blues, the surfaces and Glow are as they were: the
+  gallery's flat and Glow pictures are the same pixel for pixel.
+- **The foot of a white pane of glass** takes the app's hue (it was the surface's own grey a
+  tenth darker, a shadow under the card).
+- **The glass's thread in three pieces**: the strip painted at full width weighed more than the
+  ground under it (about 275 KB against 110 KB on a four-by-two card, at 2.6 density and a 28 dp
+  corner), which the quarter-size ground was there to avoid. A card now carries the strip's two
+  ends and a sliver of its run, stretched between them: a sixth of the weight, the same thread
+  to within a level of alpha. Where a card reads right to left (the phone's language, or the
+  app's) a row is laid out from the right and would set each end in the other's corner, turned
+  the wrong way: there the card carries the whole strip, which reads the same from both sides
+  (`cardReadsRightToLeft`).
+- **One picture at every opacity.** A finish was computed for the inks the card wrote with, and
+  a see-through card bound none: at 49% a Glow's light jumped under the reader's finger, and no
+  longer matched its tile. It is now computed for the two inks of the ground at full solidity,
+  whatever the opacity, which only thins it. At no opacity a card has no finish (it sent bitmaps
+  of nothing at every repaint), and is painted as a flat one, its bar's mark included.
+- **An ink under the bar is owed what the flat card gives it** (`Shades`): one such ink used to
+  free every colour of every ink. No dress has such a card; a wallpaper's scheme may.
+- **The settings' tiles**: keyed by what they paint, not by the dress (with wallpaper colours
+  on, its schemes are new objects at every composition and all four were repainted each time);
+  four in a row from a 360 dp phone (a tile keeps 64 dp at the default text size, was 72, which
+  a 360 dp phone missed by two), two over two at a larger text.
+- **Tests**: `GroundPainterTest`, on the painted bitmap (every finish 0.03 from the flat card
+  on average, and from each of the others; Glow and Aurora 0.06 apart on a colour; one picture
+  at every opacity; the thread's pieces against the whole strip, their weight, and both corners
+  followed in a card composed right to left); in `WidgetFinishTest` the aurora never deepens a
+  colour and turns no hue to olive, whatever the colour, the glass's foot, the ink that is owed;
+  in `WidgetConfigScreenTest` every finish has its tile, a tile is picked and kept, one row at
+  360 dp, two over two at twice the text. `WidgetFinishTest`'s 0.06 is now said for what it is,
+  the reach of the palette, a colour that may stand in one corner only.
+
+Not Tetto's: the README has no picture of a card's settings, so none was cut through the tiles,
+and its cards' picture shows flat cards, unchanged. Tetto's own: the figure that says "over"
+still keeps 3:1 under the cap the text's two inks set, on the aurora's lights too, and a test
+now says so on every colour a finish paints (`GroundPainterTest`; the ADR said it, nothing
+pinned it). ADR 0003, decision 14, as it now is; §7; the phone's box in «Open» says what to
+look at again.

@@ -150,15 +150,31 @@ indigo), and so does a card never configured; the colours are seven, with the fa
     source), **Glass** (light from above, a one-dp thread along the top edge; along the foot,
     dark, on a light card) or **Aurora** (two hues washed in from opposite corners). Each has a
     shape of its own, so the four are told apart at a glance, on the card and in the settings.
+    Reviewed the same day (owner; first on Passo, then here, measured on Tetto's own gallery):
+    a finish's 0.06 in OKLab is the reach of its palette, a colour that may stand in one corner
+    only, so what the whole card shows is measured on the painted bitmap, where every finish
+    stands 0.03 from the flat card on average, pixel by pixel, and as far from each of the
+    others, and Glow and Aurora 0.06 apart on a colour (`GroundPainterTest`).
 
     - **Computed, never a table.** `finishedGround` (`:core:designsystem`, `WidgetFinish.kt`;
       `WidgetFinish` is the look's, in `:core:model`) moves the card's colour in OKLCH and brings
       it back into sRGB by chroma, so one rule serves the seven colours, both dresses' surfaces
       and the wallpaper's colours. Every colour painted keeps the text's two inks at 4.6:1 or
-      more and moves the card by 0.06 or more in OKLab (`WidgetFinishTest`). The figure that says
+      more and moves the card by 0.06 or more in OKLab (`WidgetFinishTest`): the inks of the
+      ground at full solidity, whatever the card's opacity, so a finish is one picture, which
+      the opacity only thins (computed for the inks of a see-through card, which bind nothing,
+      it changed colours as the opacity crossed 50%, and no longer matched its tile). An ink the
+      flat card itself carries under the bar is owed what the flat card gives it. The figure that says
       "over" is display-sized and keeps 3:1 under the same cap (white at 6.8:1 leaves the over
-      ink at 3.9:1 or more on the seven colours). Aurora's turns stay off yellow-olive, and a
-      white or dark card's tints take the dress's own hue, never grey. The class is
+      ink at 3.9:1 or more on the seven colours; pinned on every colour a finish paints by
+      `GroundPainterTest`). Aurora's turns stay off yellow-olive, and on
+      the colours from red to green, where a turn either way could reach it, one corner turns
+      (away from olive, a green's as far as a sea blue; a terracotta's toward amber, where a red
+      has room before it) and the other is the card's own colour as a light, fuller and as light
+      as the inks allow, so a green card stays green. An aurora deepens nothing: depth is Glow's
+      shape, and with a deeper second corner the aurora on green and terracotta was Glow with a
+      tint (0.05 from it, card for card, on the gallery's pictures; 0.10 now), ochre by the same rule. A white or dark card's tints take the
+      dress's own hue, never grey, the foot of a white pane of glass included. The class is
       `FinishedGround`, not the family's name, because `WidgetGround` is already the look's
       choice of ground here.
     - **The mark for today**: on the ring, a bitmap, its gap is now cut through to the ground
@@ -169,10 +185,17 @@ indigo), and so does a card never configured; the colours are seven, with the fa
       ground is painted at a quarter of the card's pixels and enlarged by the launcher's
       filtering (about 110 KB for a four-by-two card, against 1.8 MB at full size); the glass's
       thread, one pixel sharp, at full size in a strip as tall as the launcher's corner, which it
-      follows. A flat card is painted exactly as before.
+      follows. A card carries the strip's two ends and a sliver of its run, stretched between
+      them, three bitmaps in a row: the whole strip weighed more than the ground under it (about
+      275 KB against 110 KB on a four-by-two card, at 2.6 density and a 28 dp corner), and a
+      sixth of it draws the same thread to within a level of alpha. Where a card reads right to
+      left a row would set each end in the other's corner: there it carries the whole strip,
+      which reads the same from both sides (`cardReadsRightToLeft`). A flat card is painted
+      exactly as before, and so is a card at no opacity, which has no ground to finish.
     - The settings offer it as a group of its own after the background: four tiles side by side,
-      each the card's own ground so finished, the name under it (two over two where the text
-      size leaves a tile too narrow). The ink rule (`widgetInk`) does not change: a finish never
+      each the card's own ground so finished, the name under it (four in a row from a 360 dp
+      phone at the default text size, a tile keeping 64 dp times the text size; two over two
+      beyond). The ink rule (`widgetInk`) does not change: a finish never
       decides an ink.
 
 ## Consequences
