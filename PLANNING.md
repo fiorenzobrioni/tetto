@@ -591,7 +591,7 @@ The boxes closed until 14 Nov 2026 are in [`docs/planning/01-5-to-14-nov-2026.md
 - [ ] **The first run on the phone** (the log, 12 Nov 2026, «The first run reviewed with the family's»): a run that makes caps on a launcher that takes the pin request, with the notifications not yet allowed: the five steps on TalkBack, «Continue» on the amounts and on the card's page once placed, the card's page and the reminder's sliding in; then a run with a card already placed (four steps).
 - [ ] **«The other caps» on the phone** (the log, 14 Nov 2026): «In words» at 2×2, 3×2 and 4×2 with the row on, beside a sister's ring card of the same size (the ring the same); a touch on a cap of the row opens its numpad, on the count the app; the row at the phone's own text size, and in Italian.
 - [x] **The cards' finishes on the phone** (the log, 1 Dec 2026): each finish on «At a glance» four-by-one and «List» four-by-two, on a colour, on Light and Dark and at 60%; the mark for today on the ring (a gap, not a patch) and on a bar; the glass's thread following the launcher's corner; the settings' four tiles. After the review (the log, 1 Dec 2026, «The finishes reviewed»): the aurora on green, terracotta and ochre, told from Glow at a glance; the glass's thread with no seam where its three pieces meet; a card under 50% opacity, the same finish, thinner; the tiles in one row. Done by the owner on 1 Dec 2026 (the log, «The finishes checked on the phone»).
-- [ ] **A card's settings reaching the card, on the phone** (the log, 1 Dec 2026, «A card's settings: the process's work, and settled as they close»): a choice, then «Done» at once; a choice, then back; the opacity dragged, then the home gesture; several choices in a row. Each time the card on the home screen is the one the settings showed last, within a few seconds, with no screen off and on.
+- [x] **A card's settings reaching the card, on the phone** (the log, 1 Dec 2026, «A card's settings: the process's work, and settled as they close»): a choice, then «Done» at once; a choice, then back; the opacity dragged, then the home gesture; several choices in a row. Each time the card on the home screen is the one the settings showed last, within a few seconds, with no screen off and on. Done by the owner on 1 Dec 2026 (the log, «A card's settings checked on the phone»).
 - [ ] **Later, not scheduled: «Erase older spends»** (owner, 7 Nov 2026), §11 «Later — Erasing older spends», to build after 1.0 in a session of its own.
 
 ---
@@ -830,3 +830,15 @@ changed it.
 **Not reached, and said to the owner.** The second or few a new Glance session takes to draw,
 and a resize, which is Glance's own work. `SettingsWorkTest`; ADR 0003, decision 15; §7 «Update
 strategy»; a box in «Open» for the phone. Nothing in the changelog: the cards are not released.
+
+### 1 Dec 2026 — A card's settings checked on the phone (owner)
+
+**Where it comes from.** The owner, on the APK of commit `fd6a57d` (PR #20) and of the whole
+family: "all tried, but for Saldo", and "close the open points of the tests of all the apps,
+apart from Saldo".
+
+**What was named for Tetto.** A choice, then «Done» at once; a choice, then back; the opacity
+dragged, then the home gesture; several choices in a row, the card on the home screen each time
+the one the settings showed last. On the first app the owner had said of the same work "not
+instant, but better than before": what is left is the time a Glance session takes to draw. The
+box in «Open» is ticked, and the pull request is ready for the owner's merge.
