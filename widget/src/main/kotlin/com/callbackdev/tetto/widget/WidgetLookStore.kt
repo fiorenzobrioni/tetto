@@ -10,6 +10,7 @@ import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import com.callbackdev.tetto.core.model.WidgetCardColor
+import com.callbackdev.tetto.core.model.WidgetFinish
 import com.callbackdev.tetto.core.model.WidgetGround
 import com.callbackdev.tetto.core.model.WidgetLook
 import dagger.hilt.android.qualifiers.ApplicationContext
@@ -44,6 +45,9 @@ class WidgetLookStore internal constructor(private val dataStore: DataStore<Pref
             cardColor = prefs[colorKey(appWidgetId)]
                 ?.let { name -> WidgetCardColor.entries.firstOrNull { it.name == name } }
                 ?: default.cardColor,
+            finish = prefs[finishKey(appWidgetId)]
+                ?.let { name -> WidgetFinish.entries.firstOrNull { it.name == name } }
+                ?: default.finish,
             glanceCaps = prefs[glanceCapsKey(appWidgetId)]?.let(::decodeIds),
             wordsCap = prefs[wordsCapKey(appWidgetId)],
             showSentence = prefs[sentenceKey(appWidgetId)] ?: default.showSentence,
@@ -58,6 +62,7 @@ class WidgetLookStore internal constructor(private val dataStore: DataStore<Pref
             prefs[groundKey(appWidgetId)] = look.ground.name
             prefs[opacityKey(appWidgetId)] = look.opacityPct.coerceIn(0, 100)
             prefs[colorKey(appWidgetId)] = look.cardColor.name
+            prefs[finishKey(appWidgetId)] = look.finish.name
             val chosen = look.glanceCaps
             if (chosen ==
                 null
@@ -91,6 +96,7 @@ class WidgetLookStore internal constructor(private val dataStore: DataStore<Pref
                     groundKey(id),
                     opacityKey(id),
                     colorKey(id),
+                    finishKey(id),
                     glanceCapsKey(id),
                     wordsCapKey(id),
                     sentenceKey(id),
@@ -105,6 +111,7 @@ class WidgetLookStore internal constructor(private val dataStore: DataStore<Pref
     private fun groundKey(id: Int) = stringPreferencesKey("ground_$id")
     private fun opacityKey(id: Int) = intPreferencesKey("opacity_$id")
     private fun colorKey(id: Int) = stringPreferencesKey("card_color_$id")
+    private fun finishKey(id: Int) = stringPreferencesKey("finish_$id")
     private fun glanceCapsKey(id: Int) = stringPreferencesKey("glance_caps_$id")
     private fun wordsCapKey(id: Int) = longPreferencesKey("words_cap_$id")
     private fun sentenceKey(id: Int) = booleanPreferencesKey("sentence_$id")

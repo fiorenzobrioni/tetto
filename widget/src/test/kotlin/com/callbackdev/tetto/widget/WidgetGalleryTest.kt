@@ -5,6 +5,7 @@ import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.callbackdev.tetto.core.model.AppCurrency
 import com.callbackdev.tetto.core.model.WidgetCardColor
+import com.callbackdev.tetto.core.model.WidgetFinish
 import com.callbackdev.tetto.core.model.WidgetGround
 import com.callbackdev.tetto.core.model.WidgetLook
 import com.callbackdev.tetto.widget.glance.GlanceCardContent
@@ -45,6 +46,46 @@ class WidgetGalleryTest {
 
     private fun sample(words: Boolean = false, look: WidgetLook = WidgetLook()) =
         WidgetSamples.model(context, words = words, currency = euro, look = look)
+
+    @Test
+    fun `every finish, on every kind of ground`() {
+        WidgetFinish.entries.forEach { finish ->
+            fun look(color: WidgetCardColor) = WidgetLook(cardColor = color, finish = finish)
+            val board = HomeBoard(context, widthDp = 380)
+            board.row(
+                Grants.FourByOne to
+                    renderCard(context, Grants.FourByOne) {
+                        WordsCardContent(sample(words = true, look = look(WidgetCardColor.PLUM)))
+                    },
+            )
+            board.row(
+                Grants.TwoByTwo to
+                    renderCard(context, Grants.TwoByTwo) {
+                        WordsCardContent(sample(words = true, look = look(WidgetCardColor.GREEN)))
+                    },
+                Grants.TwoByTwo to
+                    renderCard(context, Grants.TwoByTwo) {
+                        GlanceCardContent(sample(look = look(WidgetCardColor.CLAY)))
+                    },
+            )
+            board.row(
+                Grants.FourByTwo to
+                    renderCard(context, Grants.FourByTwo) {
+                        GlanceCardContent(sample(look = look(WidgetCardColor.BLUE)))
+                    },
+            )
+            listOf(
+                WidgetLook(ground = WidgetGround.LIGHT, finish = finish),
+                WidgetLook(ground = WidgetGround.DARK, finish = finish),
+            ).forEach { look ->
+                board.row(
+                    Grants.FourByOne to
+                        renderCard(context, Grants.FourByOne) { WordsCardContent(sample(words = true, look = look)) },
+                )
+            }
+            board.draw().saveTo(out, "widget-finish-${finish.name.lowercase()}")
+        }
+    }
 
     @Test
     fun `the list, every size`() {

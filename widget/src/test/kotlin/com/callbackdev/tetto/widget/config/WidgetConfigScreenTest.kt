@@ -4,6 +4,7 @@ import android.content.Context
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.test.assertIsNotSelected
 import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.hasTestTag
@@ -20,6 +21,7 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.callbackdev.tetto.core.designsystem.theme.TettoTheme
 import com.callbackdev.tetto.core.model.AppCurrency
 import com.callbackdev.tetto.core.model.WidgetCardColor
+import com.callbackdev.tetto.core.model.WidgetFinish
 import com.callbackdev.tetto.core.model.WidgetGround
 import com.callbackdev.tetto.core.model.WidgetLook
 import com.callbackdev.tetto.core.testing.assertAccessible
@@ -114,6 +116,70 @@ class WidgetConfigScreenTest {
         assertThat(swatchesPerRow(7, 360.dp - 32.dp - 12.dp)).isEqualTo(4)
         assertThat(swatchesPerRow(7, 150.dp)).isEqualTo(3)
         assertThat(swatchesPerRow(7, 10.dp)).isEqualTo(1)
+    }
+
+    @Test
+    fun `every finish has its tile`() {
+        assertThat(WidgetFinishChoices.map { it.first }).containsExactlyElementsIn(WidgetFinish.entries).inOrder()
+    }
+
+    @Test
+    fun `a finish is picked from its tile, on whichever ground, and kept`() {
+        look = WidgetLook(ground = WidgetGround.DARK, opacityPct = 40)
+        show(WidgetKind.GLANCE)
+        scrollToText("Aurora")
+        compose.onNodeWithText("Flat").assertIsSelected()
+        compose.onNodeWithText("Aurora").performClick()
+        assertThat(look.finish).isEqualTo(WidgetFinish.AURORA)
+        compose.onNodeWithText("Aurora").assertIsSelected()
+        compose.onNodeWithText("Flat").assertIsNotSelected()
+        // The finish is the ground's, not the background's: another ground keeps it.
+        assertThat(look.ground).isEqualTo(WidgetGround.DARK)
+        assertThat(look.opacityPct).isEqualTo(40)
+        compose.onNodeWithText("Glass").performClick()
+        assertThat(look.finish).isEqualTo(WidgetFinish.GLASS)
+        compose.assertAccessible()
+        compose.writeScreenshot("widget-config-finish")
+    }
+
+    /** The four tiles side by side, from the narrowest phone in use up. */
+    @Test
+    @Config(qualifiers = "en-rGB-w360dp-h891dp-xhdpi")
+    fun `the four finishes stand in one row on a 360dp phone`() {
+        show(WidgetKind.GLANCE)
+        scrollToText("Aurora")
+        val tops = finishNames.map { compose.onNodeWithText(it).getUnclippedBoundsInRoot().top }
+        assertThat(tops.toSet()).hasSize(1)
+        compose.assertAccessible()
+        compose.writeScreenshot("widget-config-finish-360")
+    }
+
+    @Test
+    @Config(qualifiers = "en-rGB-w411dp-h891dp-xhdpi", fontScale = 2f)
+    fun `at twice the text size the four finishes are two over two, never three and one`() {
+        show(WidgetKind.GLANCE)
+        scrollToText("Aurora")
+        val tops = finishNames.map { compose.onNodeWithText(it).getUnclippedBoundsInRoot().top }
+        assertThat(tops[0]).isEqualTo(tops[1])
+        assertThat(tops[2]).isEqualTo(tops[3])
+        assertThat(tops[2]).isGreaterThan(tops[0])
+        compose.writeScreenshot("widget-config-finish-large-text")
+    }
+
+    @Test
+    fun `the finishes keep one row while each tile keeps its width at the text size`() {
+        // The group on a 411dp and a 360dp phone: the screen less the group's margins and its own.
+        assertThat(finishTilesPerRow(4, 411.dp - 32.dp - 24.dp, fontScale = 1f)).isEqualTo(4)
+        assertThat(finishTilesPerRow(4, 360.dp - 32.dp - 24.dp, fontScale = 1f)).isEqualTo(4)
+        assertThat(finishTilesPerRow(4, 411.dp - 32.dp - 24.dp, fontScale = 1.3f)).isEqualTo(2)
+        assertThat(finishTilesPerRow(4, 360.dp - 32.dp - 24.dp, fontScale = 1.15f)).isEqualTo(2)
+        assertThat(finishTilesPerRow(4, 100.dp, fontScale = 1f)).isEqualTo(2)
+    }
+
+    private val finishNames = listOf("Flat", "Glow", "Glass", "Aurora")
+
+    private fun scrollToText(text: String) {
+        compose.onNodeWithTag(WidgetConfigTags.LIST).performScrollToNode(hasText(text))
     }
 
     @Test
