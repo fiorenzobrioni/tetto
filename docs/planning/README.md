@@ -64,3 +64,19 @@ of the current period is not here: it is in `PLANNING.md`, short, and searched t
   - L622: 12 Nov 2026 — The first run reviewed with the family's (owner: "Fai una review delle schermate di onboarding di Tempo Tetto e Saldo. Rivedi i contenuti se sono coerenti con lo stato delle relative app e se le info visualizzate sono corrette e aggiornate. Prendi l'onboarding di Passo come modello e rendi omogenee grafica, layout, tipografia e animazioni")
   - L633: 14 Nov 2026 — «In words»: the other caps under the card's own (owner: "Vorrei aggiungere un opzione nel widget "In parole" che imposta la parte inferiore del widget (se superiore a 1 riga e 1 colonna) con gli altri budget (selezionabili) [...] Fai un lavoro premium in grafica e UI/UX"; then, asked how the ring behaves, "La 1 ma vorrei che l'anello rimane delle stesse dimensioni attuali, così rimane coerente e omogeneo come stile con gli altri widget delle app della famiglia. Valuta se possibile e che layout migliore dare al testo", and "Una riga")
   - L645: 14 Nov 2026 — Over, the word under a slot's figure in Italian (owner: "Sistema le parole invertite")
+
+## [02-14-nov-to-9-dec-2026.md](02-14-nov-to-9-dec-2026.md): Tetto — Technical Planning, 14 Nov to 9 Dec 2026: the cards' polish, up to 1.0.0
+
+- L9: 15. Decisions log and open questions
+  - L11: Open: the boxes closed in this period
+  - L24: Log since 14 Nov 2026
+  - L26: 14 Nov 2026 — The first archive (owner: "archivia planning")
+  - L30: 15 Nov 2026 — The family's widgets in order: «At a glance», «List», violet, a seventh colour (owner)
+  - L74: 15 Nov 2026 — The first run offers both cards (owner)
+  - L104: 1 Dec 2026 — A finish for the cards' ground (owner)
+  - L130: 1 Dec 2026 — The finishes reviewed: the aurora two lights, and the small things (owner)
+  - L190: 1 Dec 2026 — The finishes checked on the phone (owner)
+  - L209: 1 Dec 2026 — The CI goes through Google's mirror, and runs once for a push (owner)
+  - L232: 1 Dec 2026 — A card's settings: the process's work, and settled as they close (owner)
+  - L257: 1 Dec 2026 — A card's settings checked on the phone (owner)
+  - L269: 9 Dec 2026 — Phase 7: 1.0.0, ready to tag (owner)
