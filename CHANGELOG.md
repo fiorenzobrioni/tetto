@@ -10,57 +10,66 @@ All notable changes to Tetto are documented here. The format follows
 
 ## [Unreleased]
 
-### Added
+## [1.0.0] - 2026-12-09
 
-- **A finish for the cards.** In a card's settings, under its background, choose how it is
-  finished: flat as before, or one of three lights drawn from its own colour. *Glow* is a light in
-  the upper-left corner that falls away into a deeper ground; *Glass* takes the light from above,
-  with a thread of light along the top edge; *Aurora*, the liveliest, washes two hues in from
-  opposite corners. They work on every background, light and dark included, and the words on the
-  card stay as easy to read as on a flat one. A new card is flat.
+**The first release.** Tetto is a private, instant budget: a cap for each thing you spend on,
+each with its own period, and the screen says what is left of each and until when. A spend is
+two touches and the amount, in the app or from the home screen. What a period leaves over goes to
+a reserve, and an overspend the reserve cannot cover is forgiven when the period ends. No ledger,
+no account, no ads, no tracking, and no permission to use the internet at all.
 
-- The rules behind every cap: a cap's own period (a day, a week, a month from
-  the day you choose, or a year); what a period leaves over set aside as a reserve, up to one
-  period's cap; an overspend the reserve cannot cover forgiven when the period ends; amounts
-  counted in whole cents, and a spend correctable while its period is open.
-- The caps screen: one sentence before any number, a tile per cap with what is left, until when,
-  a bar with a mark for today, the pace and the reserve; over said in words.
-- The numpad: two touches and the amount, the preview of what will be left, Undo after every
-  change; a cap's sheet with this period's spends, to correct or delete, and the last periods.
-- New caps and changes to them (name, amount, period, icon), and the caps' order.
-- The first run: pick the areas you want a cap on, give each an amount and a period, in your
-  currency, and the caps screen opens ready; or start from nothing.
-- Settings: the currency, any your phone knows (changing it relabels your amounts and never
-  converts them); the day a month starts and the first day of the week; the appearance (theme,
-  palette, typeface, wallpaper colours); the app's language; the privacy statement, the licence
-  and the credits.
-- The evening reminder, if you turn it on in Settings: "Anything to add today?" around the time
-  you choose, only on a day with caps and no spend added, gone by itself when the day ends.
-  Android's permission is asked when you turn it on, never before; if notifications are off,
-  Settings says so and opens the page that turns them back on.
-- Your data: a backup of your caps, every spend and your settings, to a file you choose, and
-  restored from one, after it is read whole and checked and you have seen what it holds; the
-  spends for a spreadsheet, one row each, as CSV; and erasing everything, back to the first run.
-  Tetto still sends nothing: no storage permission is asked, the file goes where you put it.
-- Two home-screen cards, on the same card as the family's: «At a glance», one cap in a ring (the
-  one you choose, or the closest to its cap) with what is left in words, and, two rows high, your
-  other caps in a row under it if you want them, each one touch from its numpad; and «List», your
-  caps as many as the card's size allows, each with what is left and a slim bar. Over is said in
-  words on the cards too. Each card has its own settings: its background and colour (violet
-  until you choose one of the seven), its opacity, which caps, the sentence and the other caps.
-- A spend from the home screen: a touch on a cap opens the numpad over the home screen, and a
-  moment after Add you are back where you were; Undo puts the amount back on the numpad.
-- The launcher's shortcuts: a long press on Tetto's icon, and your first four caps go straight to
-  the numpad.
-- The cards stay fresh without asking anything of the battery: after every change, at midnight
-  (one alarm that never wakes the phone, only while a card is placed), and when the clock, the
-  time zone or the language changes.
-- After the first run, and in Settings, Tetto offers to put a card on your home screen, where the
-  launcher allows it: both cards, each drawn with the caps you just made, to pick one or both.
-- The guide, first in Settings: what the caps screen answers, how a period, the reserve and
-  forgiveness work, the numpad and fixing a spend, the home screen, your data, and what Tetto does
-  not do. Its examples are the app's own tiles, bars and numpad, in your currency and your week,
-  each said to be an example. On the first day, a tip over the caps says how to read one, and
-  leads there; once dismissed it does not come back.
-- With TalkBack, the numpad says each amount as you type it together with what it would leave,
-  and the guide's chapters and Settings' groups are headings you can move between.
+Android 14 (API 34) or newer. Check the download with the `.sha256` file beside the APK, and the
+signing certificate against the fingerprint in the
+[README](https://github.com/fiorenzobrioni/tetto#install).
+
+### What is in it
+
+- **Caps, each on its own period**: a day, a week, a month from the day you choose, a year, or
+  once, with dates of its own (a trip: €800 until 20 November). What a period leaves over is set
+  aside as a reserve, up to one period's cap; an overspend uses the reserve first, and what it
+  cannot cover is forgiven when the period ends, so a new period never starts in debt. Amounts
+  are kept in whole cents, never rounded on the way.
+- **What is left, first**: one sentence on top, then a tile per cap (or, with many caps, a row in
+  a list) with what is left, until when, a bar with a mark for today, the pace and the reserve.
+  Over is said in words, never by a colour alone. Under the caps, your month: what you added to
+  them in it and in the month before.
+- **Two touches and the amount**: the numpad shows what will be left before you add, offers the
+  cap's usual amounts above its keys, and every change can be undone. A cap's sheet lists this
+  period's spends, to correct or delete, takes a refund when money comes back, and tells the
+  last periods in a line each.
+- **Ready in a minute**: pick the areas you want a cap on, give each an amount and a period, in
+  your currency, and the caps screen opens ready; or start from nothing.
+- **Two home-screen cards that never scroll**: «At a glance», one cap in a ring with what is left
+  in words and, two rows high, your other caps in a row under it; «List», your caps as many as
+  the card's size allows, each with a slim bar. A touch on a cap opens the numpad over the home
+  screen, and a moment after Add you are back where you were. Each card has its own settings:
+  its background (violet, six other colours, light or dark), its opacity, its finish (flat,
+  Glow, Glass or Aurora), which caps, and its amounts hidden for a home screen others can see.
+  After the first run, Tetto offers both for your home screen, drawn with the caps you just made.
+- **The launcher's shortcuts**: a long press on Tetto's icon, and your first four caps go
+  straight to the numpad.
+- **The evening reminder**, if you turn it on: "Anything to add today?" around the time you
+  choose, only on a day with caps and no spend added.
+- **Your data**: a backup of your caps, every spend and your settings, to a file you choose, and
+  restored from one after it is read whole and checked and you have seen what it holds; the
+  spends as CSV, for a spreadsheet; and everything erased, back to the first run.
+- **The lock**, if you want it: the phone's own fingerprint, face or screen lock, at start and
+  after a minute away; the recent apps then show no picture of Tetto.
+- **Settings**: the currency, any your phone knows (changing it relabels your amounts and never
+  converts them); the day a month starts and the first day of the week; light or dark, two
+  palettes, three typefaces, wallpaper colours; the caps as tiles or as a list.
+- **The guide**, first in Settings: what the caps screen answers, and how a period, the reserve
+  and forgiveness work, shown with the app's own tiles and bars in your currency. On the first
+  day, a tip over the caps leads there.
+- **For every reader**: TalkBack reads each cap as one sentence, and the numpad's amount with
+  what it would leave; text up to twice its size; an open foldable shows a centred column.
+- **English and Italian**, through the system per-app language picker.
+
+### Private and light
+
+- No `INTERNET` permission: Tetto sends nothing. No account, no ads, no tracking, no storage
+  permission: a backup or a CSV goes where you put it.
+- No ledger, on purpose: no history screen, no statistics, no categories, no accounts.
+- No service, no polling, nothing on a timer: a period closes the next time it is read. The cards
+  are redrawn after every change, at midnight (one alarm that never wakes the phone, only while a
+  card is placed), and when the clock, the time zone or the language changes.

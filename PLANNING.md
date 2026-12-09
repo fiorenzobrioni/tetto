@@ -16,11 +16,12 @@
 
 ## State
 
-- **Released**: nothing yet.
+- **Released**: nothing yet. 1.0.0 is ready to tag (9 Dec 2026, §11 Phase 7): the tag `v1.0.0` is the owner's, on `main`, after the merge.
 - **Done**: Phase 0, the foundations (5 Nov 2026): green on GitHub, the release workflow rehearsed with the release key, the mark in the owner's colours. Phase 1, the cap engine (5 Nov 2026): `:core:domain` and `:core:data`, 117 tests, green on GitHub (`c762455`, 5 min 29 s). Phase 2, the caps screen and the numpad (5 Nov 2026): `:feature:caps` and the shell, green on GitHub (`4a40d7a`, 6 min 39 s). Phase 3, the first run and Settings (5 Nov 2026): `:feature:onboarding` and `:feature:settings`, 224 tests in all, green on GitHub (`e1f6b0d`, 8 min 16 s). Phase 4, your data and the reminder (5 Nov 2026): `:core:reminder` joins, 313 tests in all. Phase 5, the widgets and the launcher's shortcuts (5 Nov 2026): `:widget` joins, 424 tests in all. Phase 6, the guide, accessibility and polish (6 Nov 2026): `:feature:guide` joins, 447 tests in all, green on GitHub (PR #3). The device checks of Phases 4 to 6, TalkBack and the start-up's measure among them, done on the owner's phone (6 Nov 2026).
 - **Done**: Phase 6b, the one-off cap, the hidden amounts and the lock (7 Nov 2026), with the first run's reminder page; checked on the owner's phone (7 Nov 2026).
 - **Archived**: the steps of Phases 0 to 6b and the log of 5 to 14 Nov 2026, in [`docs/planning/01-5-to-14-nov-2026.md`](docs/planning/01-5-to-14-nov-2026.md) (14 Nov 2026).
-- **Next**: Phase 7, the 1.0 release on GitHub.
+- **Archived**: the log of 14 Nov to 9 Dec 2026, up to 1.0.0's preparation, in [`docs/planning/02-14-nov-to-9-dec-2026.md`](docs/planning/02-14-nov-to-9-dec-2026.md) (9 Dec 2026).
+- **Next**: the tag `v1.0.0` on `main` (the owner), which closes Phase 7.
 - **Later, and optional**: Phase 8, Google Play (§11).
 
 ---
@@ -292,7 +293,7 @@ From a cap, its open period's spends and today (`CapStates.of`):
 | `spends` | `id` (PK), `cap_id` (FK → `caps`, `ON DELETE CASCADE`), `amount` (minor units, never 0; below 0 a refund), `added_at` (epoch ms), `period_start` (epoch day) | Index on (`cap_id`, `period_start`); index on `added_at` (the reminder's "today") |
 | `closed_periods` | `cap_id` (FK, cascade), `start`, `end_exclusive` (epoch days; not `end`, a keyword of SQLite's), `cap`, `spent`, `reserve_before`, `reserve_after`, `forgiven` (minor units), `periods` (≥ 1) | PK (`cap_id`, `start`) |
 
-- The schema is exported (`core/data/schemas/`) and committed; every migration from version 1 on has a `MigrationTestHelper` test and an upgrade test from the first release's schema, as Passo's. Never `fallbackToDestructiveMigration`. Version 1 itself is pinned by `SchemaTest`, which builds a database from the exported JSON and opens it with the code (the helper cannot open its database on Windows: CLAUDE.md).
+- The schema is exported (`core/data/schemas/`) and committed; every migration from version 1 on has a `MigrationTestHelper` test and an upgrade test from the first release's schema, as Passo's. Never `fallbackToDestructiveMigration`. Version 1 itself is pinned by `SchemaTest`, which builds a database from the exported JSON and opens it with the code (the helper cannot open its database on Windows: CLAUDE.md). **Version 1 is the first release's schema** (1.0.0, identity hash `37a59cb5…`; checked against the entities on 9 Dec 2026, §15): it never changes in place again, and any change is version 2 with its migration and its tests.
 - Ids are `AUTOINCREMENT`: an id is never reused, so a spend put back by Undo keeps its own.
 - Size: a few thousand spends a year, a few hundred closed periods. Spends of closed periods are kept for the CSV and the backup and never listed (owner, 5 Nov 2026). Kept, so nothing the screens, the cards or the reminder read grows with them (7 Nov 2026): each of their queries goes to its rows by a key or an index (a cap's open period by `(cap_id, period_start)`, a day's or a month's spends by `added_at`, a cap's latest closed lines and its last closed end by the key's order, `LIMIT`ed), pinned by `HistoryVolumeTest` on ten years of a daily cap. The one read that sorts a cap's whole history is the numpad's habits (`lastAmounts`), a few thousand rows at most: left without an index of its own (owner, 7 Nov 2026), since one would cost a schema version.
 
@@ -472,14 +473,20 @@ Each phase ends with a merged PR, green CI and its acceptance criteria met. Phas
 
 **How to run a step** (the family's): one step is one session. Read CLAUDE.md, the step and the files it names; build it with its tests (the domain's first, for anything that decides a period, a reserve or an amount); run `spotlessApply`, `test`, `:app:lintDebug` and `:app:checkForbiddenPermissions`; look at the screenshots the step changes (`build/screenshots`); tick the step, record its decisions in §15, and add its line to `CHANGELOG.md`'s Unreleased section in the reader's words. A step that changes a decision already recorded says so, and the owner confirms it before anything is built.
 
-**The phases closed**, 0 to 6b with every step ticked, are archived with the log of their period in [`docs/planning/01-5-to-14-nov-2026.md`](docs/planning/01-5-to-14-nov-2026.md) (14 Nov 2026); «the log» below names an entry there, unless it is dated after the archive.
+**The phases closed**, 0 to 6b with every step ticked, are archived with the log of their period in [`docs/planning/01-5-to-14-nov-2026.md`](docs/planning/01-5-to-14-nov-2026.md) (14 Nov 2026); the log of 14 Nov to 9 Dec 2026, which closed no phase, in [`docs/planning/02-14-nov-to-9-dec-2026.md`](docs/planning/02-14-nov-to-9-dec-2026.md) (9 Dec 2026). «The log» below names an entry in one of them (by its date), unless it is dated after the second archive.
 
 ### Phase 7 — Release on GitHub (v1.0.0)
 
-- [ ] `CHANGELOG.md`'s 1.0.0 section; `tetto.versionName=1.0.0`; tag `v1.0.0`
-- [ ] The README's download link and the release key's fingerprint
-- [ ] The sister apps' READMEs name Tetto in "The family" (Chiaro, Passo, Tempo, Saldo)
-- [ ] The log archived, as How it is made says
+- [x] `CHANGELOG.md`'s 1.0.0 section; `tetto.versionName=1.0.0`
+  - 9 Dec 2026 (the log, «Phase 7: 1.0.0, ready to tag»): the section dated 2026-12-09, written for a reader who arrives at the release page, under a new empty `[Unreleased]`; versionCode 10000.
+- [ ] Tag `v1.0.0`
+  - The tag is the owner's, on `main`, after the merge (and the release workflow's rehearsal there, as the family's); this box is ticked then, with the published APK checked.
+- [x] The README's download link and the release key's fingerprint
+  - The latest release's link, the release badge and the fingerprint (`28:A0:…:9D:F1`, the same in `keystore/README.md` and `release.yml`) since Phase 0, checked on 9 Dec 2026; Install no longer says there is no release, and the Roadmap's Phase 7 is done (the log, «Phase 7: 1.0.0, ready to tag»).
+- [x] The sister apps' READMEs name Tetto in "The family" (Chiaro, Passo, Tempo, Saldo)
+  - Each of the four links Tetto in «The family» (checked on 9 Dec 2026).
+- [x] The log archived, as How it is made says
+  - 9 Dec 2026: the log of 14 Nov to 9 Dec 2026 in `docs/planning/02-14-nov-to-9-dec-2026.md`, with the boxes of «Open» it closed (§15, «The second archive, at the release»).
 
 ### Phase 8 — Google Play (optional, later)
 
@@ -580,265 +587,20 @@ Both use the indexes that exist (`(cap_id, period_start)` on `spends`, the key `
 
 What is still to decide or to do, in one place, besides the steps of the phases in §11 (which keep their boxes there): a box opens here, with the reference to the log entry it comes from, and closes here, with the one that closes it. A new question is written here and asked before it is built.
 
-The boxes closed until 14 Nov 2026 are in [`docs/planning/01-5-to-14-nov-2026.md`](docs/planning/01-5-to-14-nov-2026.md), with the log they name: «the log» in a box below names an entry there, unless it is dated after the archive (the log below).
+The boxes closed until 9 Dec 2026 are in the archive, with the log they name: until 14 Nov 2026 in [`docs/planning/01-5-to-14-nov-2026.md`](docs/planning/01-5-to-14-nov-2026.md), from 14 Nov to 9 Dec 2026 in [`docs/planning/02-14-nov-to-9-dec-2026.md`](docs/planning/02-14-nov-to-9-dec-2026.md). «The log» in a box below names an entry there (by its date), unless it is dated after the second archive (the log below). Reread on 9 Dec 2026, at the 1.0.0 release: five boxes stay open, none of them for 1.0.
 
-- [ ] **«In words» drawn blank the first time it was placed** (the log, «The owner's four requests from the phone»): the cause is not found; the card now logs the reason under `TettoWidget` and says it could not be drawn. If it comes back: the card removed and placed again, then `adb logcat -d -s TettoWidget:* GlanceAppWidget:*`.
+- [ ] **«In words» drawn blank the first time it was placed** (the log, «The owner's four requests from the phone»): the cause is not found; the card now logs the reason under `TettoWidget` and says it could not be drawn. If it comes back: the card removed and placed again, then `adb logcat -d -s TettoWidget:* GlanceAppWidget:*`. Owner, 9 Dec 2026: not seen again since; to evaluate (the log, «Phase 7: 1.0.0, ready to tag»).
 - [ ] **Approved after the review, to build** (the log, «Two features from the review»; owner, 6 Nov 2026): ~~the one-off cap, the hidden amounts and the lock, §11 Phase 6b~~ (built: the log, 7 Nov 2026); **an automatic backup into a folder the reader picks** (written when Tetto is opened and the last is a week old, never in the background), in a session of its own.
 - [ ] **To evaluate, not planned**: a period of two weeks, for a fortnightly pay.
-- [ ] **The second review on the phone** (the log, 7 Nov 2026, «The second review»): a spend with a refund deleted (slides back, the notice) and corrected down (the least); a daily cap turned weekly on a Thursday (the share on the tile, «Cap, 4 days of 7» on the receipt); a yearly cap from 1 January; «less than €1 a day»; «ahead of the days» and the reserve's line on the tiles and the list.
-- [ ] **To propose: a change of currency that leaves refunds above their spends** (the log, 7 Nov 2026, «The third review»): each spend is rescaled on its own (`Rescale`, half up), so two €1.40 spends become ¥1 each and a €2.80 refund ¥3; the period goes below nothing and a later ¥1 is swallowed. Found, not built: the fix is a choice (rescale a period's refunds against its spends, or hold them to them), to ask.
-- [ ] **The screens' review on the phone** (the log, 11 Nov 2026): the caps screen's first row beside the sisters'; the sentence's two voices; a tile's bars level on the phone's own width; the editor (the segments, the one-off's row and its dates on their own page, Save above the keyboard, the bin); a cap's sheet (the pencil, the last periods); «At a glance» with a cap over, in Italian.
-- [ ] **The first run on the phone** (the log, 12 Nov 2026, «The first run reviewed with the family's»): a run that makes caps on a launcher that takes the pin request, with the notifications not yet allowed: the five steps on TalkBack, «Continue» on the amounts and on the card's page once placed, the card's page and the reminder's sliding in; then a run with a card already placed (four steps).
-- [ ] **«The other caps» on the phone** (the log, 14 Nov 2026): «In words» at 2×2, 3×2 and 4×2 with the row on, beside a sister's ring card of the same size (the ring the same); a touch on a cap of the row opens its numpad, on the count the app; the row at the phone's own text size, and in Italian.
-- [x] **The cards' finishes on the phone** (the log, 1 Dec 2026): each finish on «At a glance» four-by-one and «List» four-by-two, on a colour, on Light and Dark and at 60%; the mark for today on the ring (a gap, not a patch) and on a bar; the glass's thread following the launcher's corner; the settings' four tiles. After the review (the log, 1 Dec 2026, «The finishes reviewed»): the aurora on green, terracotta and ochre, told from Glow at a glance; the glass's thread with no seam where its three pieces meet; a card under 50% opacity, the same finish, thinner; the tiles in one row. Done by the owner on 1 Dec 2026 (the log, «The finishes checked on the phone»).
-- [x] **A card's settings reaching the card, on the phone** (the log, 1 Dec 2026, «A card's settings: the process's work, and settled as they close»): a choice, then «Done» at once; a choice, then back; the opacity dragged, then the home gesture; several choices in a row. Each time the card on the home screen is the one the settings showed last, within a few seconds, with no screen off and on. Done by the owner on 1 Dec 2026 (the log, «A card's settings checked on the phone»).
+- [ ] **To propose: a change of currency that leaves refunds above their spends** (the log, 7 Nov 2026, «The third review»): each spend is rescaled on its own (`Rescale`, half up), so two €1.40 spends become ¥1 each and a €2.80 refund ¥3; the period goes below nothing and a later ¥1 is swallowed. Found, not built: the fix is a choice (rescale a period's refunds against its spends, or hold them to them), to ask. Owner, 9 Dec 2026: a rare case, to analyse in future (the log, «Phase 7: 1.0.0, ready to tag»).
 - [ ] **Later, not scheduled: «Erase older spends»** (owner, 7 Nov 2026), §11 «Later — Erasing older spends», to build after 1.0 in a session of its own.
 
 ---
 
-### Log since 14 Nov 2026
+### Log since 9 Dec 2026
 
-The log of 5 to 14 Nov 2026, with Phases 0 to 6b, is archived in [`docs/planning/01-5-to-14-nov-2026.md`](docs/planning/01-5-to-14-nov-2026.md) (How it is made).
+The log of 5 to 14 Nov 2026, with Phases 0 to 6b, is archived in [`docs/planning/01-5-to-14-nov-2026.md`](docs/planning/01-5-to-14-nov-2026.md), and the log of 14 Nov to 9 Dec 2026 in [`docs/planning/02-14-nov-to-9-dec-2026.md`](docs/planning/02-14-nov-to-9-dec-2026.md) (How it is made).
 
-### 14 Nov 2026 — The first archive (owner: "archivia planning")
+### 9 Dec 2026 — The second archive, at the release (owner: release 1.0.0, Phase 7)
 
-The log had passed 80 KB (112 KB), the size How it is made archives at. Moved, unchanged, to `docs/planning/01-5-to-14-nov-2026.md`: §11's Phases 0 to 6b (every box ticked), §15's log from the repository's first day through «Over, the word under a slot's figure in Italian», and the boxes of «Open» it had closed, with the note that nothing was open on 5 Nov 2026. Here: §11 keeps Phase 7, Phase 8 and «Later — Erasing older spends»; «Open» keeps its open boxes, which name entries now in the archive; «State» says where the closed phases went. `tools/planning_index.py` written again: the index lists every heading of the archive file. Nothing in the code changed: its references by section and date («§11 Phase 3», «§15, 5 Nov 2026») resolve through the index (CLAUDE.md).
-
-### 15 Nov 2026 — The family's widgets in order: «At a glance», «List», violet, a seventh colour (owner)
-
-**Where it comes from.** The owner, putting the family's widgets in order: «A colpo d'occhio» /
-«At a glance» is, in every app, the card with a picture (the weather app's glyph card, the ring
-cards, the clock's dial), and Tetto's ring card was «In parole»: it takes the name, and the
-other card a name of Tetto's choosing. Every «A colpo d'occhio» comes first in the launcher's
-list and opens at 4×1. Every widget wears its app's colour by default: for Tetto the violet
-already among the colours (the owner, rather than a new indigo). Then a seventh colour, apart
-from the six, in their style, no shade of violet.
-
-**Decided and built.**
-
-1. **The ring card is «At a glance» / «A colpo d'occhio»; the caps' list is «List» / «Elenco».**
-   «List» says the card's form, as «In words» and «Agenda» do in the family, and sorts after «At
-   a glance» in both languages. Changed: the labels, Settings' rows (now «At a glance» first),
-   the guide's «Two widgets» (the ring card first), the comments and test names, `HomeCard`
-   (`AT_A_GLANCE` is the ring now, `LIST` the list), README, VISION, CLAUDE.md, §5-§7, ADR 0003
-   (amended). The entries above keep the names of their time. The code keeps `GlanceWidget` /
-   `WordsWidget`, `WidgetKind.GLANCE` / `WORDS` and `widget_glance_*` / `widget_words_*`, now the
-   other way round from the cards' names (`WidgetKind`'s comment says so): a placed card is bound
-   to its receiver's class name, and the owner's phone has cards placed.
-2. **First in the list, at 4×1.** The ring card's receiver is declared first; it already opened
-   at 4×1. The first run's «On your home screen» page keeps offering the list (owner, asked the
-   same day: «At a glance» would show a new reader one cap, the list shows every cap just made);
-   its picture and the card it places wear the default look, so both are violet now
-   (`home-offer.png` looked at).
-3. **Violet by default** (`WidgetLook.cardColor = PLUM`, `#4A2C63`), for a new card and for one
-   never configured. `widget_preview_card` follows, and `WidgetProviderTest` reads it from the
-   default look.
-4. **The ochre** (`#5C4A0E`, `OCHRE`, «Ochre» / «Ocra»): the family's seventh, 30 ΔE from its
-   nearest (the terracotta), white ink 8.6:1, the 75% ink 5.7:1, the 85% one 6.8:1 (the weather
-   app's DESIGN §2.6 is the family's table). Seven is where the list stops (a bright series would
-   need a dark ink measured on every mark the cards draw; a strip that scrolls hides colours).
-5. **The strip of colours starts under the radio buttons** (10 dp, the first disc on their line;
-   it started under the labels at 50 dp): seven 48 dp targets want 336 dp: in the settings group (16 dp margins), less the strip's
-   own 12, a 384 dp phone leaves 340 and holds them in one row; a 360 dp phone leaves 316, and
-   `swatchesPerRow` breaks them into four over three, never one alone (with six, the strip under
-   the labels already broke there, five over one). Tested at 384 dp (one row) and in arithmetic.
-
-**Checked.** The widget module's tests (provider, ink, look store, config screen at 384 dp,
-gallery, fit), `:core:domain`'s, Settings' and the guide's, spotless. `widgets.png` (the
-one-row «At a glance» on top, a pair in ochre and terracotta, «List» at the bottom) regenerated
-and looked at.
-
-### 15 Nov 2026 — The first run offers both cards (owner)
-
-**Where it comes from.** The owner, after the entry above kept the first run on «List» alone:
-"couldn't it be done as in Tempo's onboarding, which offers both widgets, keeping the same style
-and type as the sister apps?". Asked whether the page should keep the card drawn from the
-reader's own caps (the most persuasive thing on it) or be text alone as Tempo's is, the owner
-chose the card.
-
-**Decided and built.** «Your caps on the home screen» keeps its title, and its sentence becomes
-«Two cards. A touch on a cap opens the numpad over the home screen: two touches and the amount.».
-Under it, the family's choice groups (`surfaceContainerLow`, `GroupShape`, the name in
-`titleMedium`, the line in `bodyMedium`, a tonal «Add» whose spoken label names the card),
-«At a glance» first as in the launcher's list, each with its real card at its default size on
-the default look (`HomeCardPreview(card, …)`, on the group itself, see below):
-the ring at 4×1 on the cap closest to its cap, the list at 4×2 with every cap. The wide button
-is «Done», or «Continue» before the reminder's page; «Later» went, the cards being a choice and
-not a request. `HomeOfferViewModel.pin(card)`; the note says «a card». On a phone the page now
-scrolls (the list's «Add» under the fold), as Tempo's does at a large text size. This changes
-the entry above for the page: the first run no longer offers «List» alone.
-
-**Checked.** `HomeOfferPageTest` (both cards, «At a glance» above, each request, «Done» without
-a card, a placed card, twice the text size, an open foldable), the widget module's tests,
-spotless; `home-offer.png` looked at.
-
-**Then, the same day: no stage under the cards** (owner: the ground round the cards, a wallpaper
-in the containers' colours, sat badly with the card's colour). On the first run the card stands
-on the choice group itself: the default card is solid, so nothing shows through it, and the stage
-was a third ground between the page and the card. The widget settings keep their stage, where
-the opacity slider makes it the wallpaper the card thins over.
-
-### 1 Dec 2026 — A finish for the cards' ground (owner)
-
-The owner, for the whole family, after trying the finishes on the step counter's cards: "the
-differences between the finishes show and keep a premium, clean look. Go on and build them in
-the other apps of the suite". Proposed on a design canvas on 30 Nov 2026 (five finishes, three
-kept), reworked after the first phone test (the first Glow and Aurora could hardly be told from
-a flat card), and built here on Tetto's own card.
-
-- `WidgetFinish` in `:core:model`, beside the look's ground, and `finishedGround` in
-  `:core:designsystem` (`WidgetFinish.kt`): the finish computed in OKLCH from the card's colour,
-  the text's inks kept at 4.6:1, every finish moving the card by 0.06 or more in OKLab
-  (`WidgetFinishTest`). `GroundPainter` in `:widget` paints it (the ground at a quarter of the
-  pixels, the glass's thread at full size). `WidgetLook.finish`, stored per card (`finish_<id>`);
-  a card placed before reads as flat, and a new one is flat.
-- What is Tetto's own: the mark for today. On the ring it is now cut through to the ground (a
-  painted halo would be a patch on a gradient); on a bar, made of boxes, a finished card draws it
-  without its halo, as a see-through one did. The figure that says "over" keeps 3:1 (it is
-  display-sized) under the cap white sets. The ground's class is `FinishedGround`, since
-  `WidgetGround` is already the look's choice of ground.
-- The card's settings gain a «Finish» group after the background, four tiles side by side (two
-  over two at a large text size). English: Flat, Glow, Glass, Aurora; Italian: Piatta, Luce,
-  Vetro, Aurora. `WidgetGalleryTest` draws every finish (`widget-finish-*.png`); the store test
-  keeps it.
-
-ADR 0003, decision 14; §7; a box in «Open» for the phone.
-
-### 1 Dec 2026 — The finishes reviewed: the aurora two lights, and the small things (owner)
-
-The owner asked for a review of the finishes on the family's first app to have them, Passo ("of
-the code, its correctness and any bugs, and of how the new backgrounds are drawn: whether they
-can be better and more incisive, keeping a premium, clean design"), then to apply it there with
-"every small thing you found, to keep the app premium and cared for in every detail", tried
-that build on the phone ("all fine") and gave the go for the same work on the sisters, each
-checked for what it really has. Tetto's cards wear the family's seven colours, hex for hex, and
-its finishes were the same code under its own names, so every finding held here and was
-measured again on Tetto's own gallery, pixel by pixel against the flat card (OKLab, the content
-left out): **Aurora on green 0.034 over the card** (Glow 0.060, Glass 0.040), the faintest of
-the three where it is called the liveliest, and 0.05 from Glow, the two hardest to tell apart. The cause: from orange
-to green its second corner was the card's own colour made deeper, where sRGB has no fuller
-green or ochre to give, so there the aurora was Glow with a tint. What changed:
-
-- **Aurora, two lights.** From red to green one corner turns (away from olive, a green's as far
-  as a sea blue; a terracotta's toward amber, where a red has room before olive, rather than to
-  a rose no warm card has) and the other is the card's own colour as a light, fuller and as
-  light as the inks allow: Glow's source, in the opposite corner. An aurora deepens nothing,
-  since depth in the lower right is Glow's own shape (a deeper second corner was tried first on
-  Passo and stood nearer to Glow than before). On green and terracotta it now stands 0.10 from
-  Glow where it stood 0.05, and 0.043 and 0.052 from the flat card (0.034 and 0.047). The violet, the blues, the surfaces and Glow are as they were: the
-  gallery's flat and Glow pictures are the same pixel for pixel.
-- **The foot of a white pane of glass** takes the app's hue (it was the surface's own grey a
-  tenth darker, a shadow under the card).
-- **The glass's thread in three pieces**: the strip painted at full width weighed more than the
-  ground under it (about 275 KB against 110 KB on a four-by-two card, at 2.6 density and a 28 dp
-  corner), which the quarter-size ground was there to avoid. A card now carries the strip's two
-  ends and a sliver of its run, stretched between them: a sixth of the weight, the same thread
-  to within a level of alpha. Where a card reads right to left (the phone's language, or the
-  app's) a row is laid out from the right and would set each end in the other's corner, turned
-  the wrong way: there the card carries the whole strip, which reads the same from both sides
-  (`cardReadsRightToLeft`).
-- **One picture at every opacity.** A finish was computed for the inks the card wrote with, and
-  a see-through card bound none: at 49% a Glow's light jumped under the reader's finger, and no
-  longer matched its tile. It is now computed for the two inks of the ground at full solidity,
-  whatever the opacity, which only thins it. At no opacity a card has no finish (it sent bitmaps
-  of nothing at every repaint), and is painted as a flat one, its bar's mark included.
-- **An ink under the bar is owed what the flat card gives it** (`Shades`): one such ink used to
-  free every colour of every ink. No dress has such a card; a wallpaper's scheme may.
-- **The settings' tiles**: keyed by what they paint, not by the dress (with wallpaper colours
-  on, its schemes are new objects at every composition and all four were repainted each time);
-  four in a row from a 360 dp phone (a tile keeps 64 dp at the default text size, was 72, which
-  a 360 dp phone missed by two), two over two at a larger text.
-- **Tests**: `GroundPainterTest`, on the painted bitmap (every finish 0.03 from the flat card
-  on average, and from each of the others; Glow and Aurora 0.06 apart on a colour; one picture
-  at every opacity; the thread's pieces against the whole strip, their weight, and both corners
-  followed in a card composed right to left); in `WidgetFinishTest` the aurora never deepens a
-  colour and turns no hue to olive, whatever the colour, the glass's foot, the ink that is owed;
-  in `WidgetConfigScreenTest` every finish has its tile, a tile is picked and kept, one row at
-  360 dp, two over two at twice the text. `WidgetFinishTest`'s 0.06 is now said for what it is,
-  the reach of the palette, a colour that may stand in one corner only.
-
-Not Tetto's: the README has no picture of a card's settings, so none was cut through the tiles,
-and its cards' picture shows flat cards, unchanged. Tetto's own: the figure that says "over"
-still keeps 3:1 under the cap the text's two inks set, on the aurora's lights too, and a test
-now says so on every colour a finish paints (`GroundPainterTest`; the ADR said it, nothing
-pinned it). ADR 0003, decision 14, as it now is; §7; the phone's box in «Open» says what to
-look at again.
-
-### 1 Dec 2026 — The finishes checked on the phone (owner)
-
-**Where it comes from.** The owner, on the APK of commit `51c80c3` (PR #20), after the same
-review was tried on the family's first app and replicated on each of the others: "I did all the
-checks named, for all the apps. You can close all the phone test items".
-
-**What was named for Tetto.** The box's own checks (each finish on «At a glance» and on «List»,
-the mark for today on the ring and on a bar, the thread on the launcher's corner, the four
-tiles), the review's four (the aurora on green, terracotta and ochre, told from Glow; the
-thread with no seam where its three pieces meet; a card under 50% opacity; the tiles in one
-row) and one of Tetto's own: the amber bar of a cap ahead of its days, on a terracotta card with
-Aurora. The box in «Open» is ticked.
-
-**The plan is not archived.** The owner also asked to archive the plans that had passed their
-threshold, on a report of mine that this one had. The report was wrong: it set the whole file,
-about 95 KB, against the ~80 KB that «How it is made» sets for the log alone, which is under
-15 KB (`sed -n '/^### Log since/,$p' PLANNING.md | wc -c`). Nothing is archived, and the owner
-is told.
-
-### 1 Dec 2026 — The CI goes through Google's mirror, and runs once for a push (owner)
-
-**Where it comes from.** The owner, after two runs in the family stopped the same day on Maven
-Central's 429 before a test had started (Robolectric's Android image on one app, a jar of
-Robolectric's on another): "do those changes, so we close that annoying problem at the root. Do
-it for all the repos". Two changes to the workflows, the same in the family's apps.
-
-**Every Gradle run asks Google's mirror of Maven Central first.**
-`gradle/google-maven-mirror.init.gradle.kts`, written for the cloud sandbox, is copied into
-Gradle's `init.d` by a step of `android-ci.yml` and of `release.yml`, so no command can forget
-it. Tried here before the push: one resolution, refreshed, sent 364 requests to the mirror and
-none to `repo.maven.apache.org`.
-
-**Only `main` runs on a push.** A branch with a pull request open ran twice for every push,
-once for each event, and the two fetched the same jars at the same moment. A branch with no
-pull request is run by hand (`workflow_dispatch`, already there). What changes for a branch's
-APK: the pull request's run builds it, on the branch merged with `main` as it stands. CLAUDE.md
-says both.
-
-**Not this.** The run of `488637c` that failed the same day was another thing, and is not
-touched: `EveningReminderTest` waits in real time for an alarm, five seconds at most, and timed
-out on a busy runner; the same commit's other run was green, and so was the run again.
-
-### 1 Dec 2026 — A card's settings: the process's work, and settled as they close (owner)
-
-**Where it comes from.** The owner, of the cards of the whole family: "when I change a widget,
-in its size or in its settings (colour, opacity, finish), and leave with Done or with back, it
-does not always update the widget at once. Often I have to wait many seconds, or the wake from
-standby. Is the current redraw code right or not?". Read first in the family's first app,
-against the source of Glance 1.2.0, changed there and tried by the owner on a Samsung S24 Ultra,
-One UI 9.5 ("not instant, but better than before"); then "replicate the fix on the other four
-apps", after a reread of the first that put two things right. What is here is the reread form.
-
-**The save and the redraw are the process's work.** They ran in the settings screen's own scope,
-which ends with the screen: a choice followed at once by «Done» or back could be saved and never
-redrawn, or not saved at all. `SettingsWork` (`TettoWidgets.applyLook`) does the saves one at a
-time, in the order asked; a redraw follows its own save, off the main thread, and no save waits
-for a redraw.
-
-**The card settles as the screen closes.** Nothing redrew it then, so one request that did not
-get through left the card as it was until something else redrew it. It is redrawn once more at
-`onPause` («Done», back, the home gesture), after every save still on its way, if the visit
-changed it.
-
-**Not reached, and said to the owner.** The second or few a new Glance session takes to draw,
-and a resize, which is Glance's own work. `SettingsWorkTest`; ADR 0003, decision 15; §7 «Update
-strategy»; a box in «Open» for the phone. Nothing in the changelog: the cards are not released.
-
-### 1 Dec 2026 — A card's settings checked on the phone (owner)
-
-**Where it comes from.** The owner, on the APK of commit `fd6a57d` (PR #20) and of the whole
-family: "all tried, but for Saldo", and "close the open points of the tests of all the apps,
-apart from Saldo".
-
-**What was named for Tetto.** A choice, then «Done» at once; a choice, then back; the opacity
-dragged, then the home gesture; several choices in a row, the card on the home screen each time
-the one the settings showed last. On the first app the owner had said of the same work "not
-instant, but better than before": what is left is the time a Glance session takes to draw. The
-box in «Open» is ticked, and the pull request is ready for the owner's merge.
+The release is the other moment How it is made archives at (the log was at 21 KB, under its ~80 KB). Moved, unchanged, to `docs/planning/02-14-nov-to-9-dec-2026.md`: §15's log from «The first archive» through «Phase 7: 1.0.0, ready to tag», and the six boxes of «Open» it had closed (the cards' finishes and a card's settings on the phone, 1 Dec 2026; the second review, the screens' review, the first run and «The other caps» on the phone, 9 Dec 2026), with a dated line on what stays open. No phase closed in the period: §11 keeps Phase 7, whose tag is still to come, Phase 8 and «Later — Erasing older spends». Here: «Open» keeps its five open boxes, reread, which name entries in either archive; «State» says where the log went. `tools/planning_index.py` written again: the index lists the headings of both archive files. Nothing in the code changed.

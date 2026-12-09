@@ -63,10 +63,10 @@ as a launcher draws them, on a stand-in wallpaper. The command that redraws them
 
 ## Features
 
-What 1.0 will do ([VISION.md](./VISION.md) has the full scope):
+What 1.0 does ([VISION.md](./VISION.md) has the full scope):
 
 - 🧢 **Caps, each on its own period**: a day, a week, a month or a year, with the week's first day
-  and the month's first day yours to choose.
+  and the month's first day yours to choose; or once, with dates of its own, for a trip.
 - 👀 **What is left, first**: one sentence on top ("All under your caps. Restaurants is the
   closest: €12 left until 30 Nov."), then a tile per cap with what is left, the cap, its last
   day, and a bar with a mark for today, so you see at once whether spending runs ahead of the days.
@@ -107,8 +107,7 @@ What 1.0 will do ([VISION.md](./VISION.md) has the full scope):
 
 ## Install
 
-Android 14 (API 34) or newer. There is no release yet: the first comes with 1.0 (see
-[Roadmap](#roadmap)).
+Android 14 (API 34) or newer.
 
 1. Download `tetto-vX.Y.Z.apk` from the [latest release](https://github.com/fiorenzobrioni/tetto/releases/latest).
 2. Open it on the phone and allow installs from that source when Android asks.
@@ -138,7 +137,7 @@ The phased plan, with every decision and its reason, is in [PLANNING.md](./PLANN
 - **Phase 4**, your data and the evening reminder. *Done.*
 - **Phase 5**, the two widgets and the launcher's shortcuts. *Done.*
 - **Phase 6**, the guide and the accessibility pass. *Done.*
-- **Phase 7**, the 1.0 release on GitHub.
+- **Phase 7**, the 1.0 release on GitHub. *Done.*
 - **Phase 8**, Google Play: optional, later.
 
 ## Build

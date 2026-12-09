@@ -27,7 +27,8 @@ in the build are `:app`, `:core:model`, `:core:domain`, `:core:data`, `:core:rem
 `:feature:settings`, `:feature:guide` and `:widget`. The device checks of Phases 4 to 6 are done
 on the owner's phone (6 Nov 2026). **Phase 6b is built and checked on the phone (7 Nov 2026)**: the
 one-off cap, the hidden amounts on the cards and the lock, with the first run's reminder page;
-Phase 7 is the 1.0 release.
+Phase 7 is the 1.0 release: prepared on 9 Dec 2026 (version 1.0.0, its changelog section), the tag
+`v1.0.0` the owner's, on `main`, after the merge.
 
 **Tetto and Saldo are two separate apps, alternatives to each other** (owner, 5 Nov 2026).
 Tetto takes the family's look and structure from its sisters, so the apps are recognisable;
@@ -147,7 +148,8 @@ the phase that brings its first code.
 - **The database is a contract.** The Room schema is exported and committed; every migration has
   a test (`MigrationTestHelper`) and the upgrade from the first release's schema is tested.
   Never `fallbackToDestructiveMigration`. (Before the first release, and only then, version 1
-  changed in place for Phase 6b: PLANNING §15, 7 Nov 2026.)
+  changed in place for Phase 6b: PLANNING §15, 7 Nov 2026.) Version 1 is the schema of 1.0.0, the
+  first release: it never changes in place again.
 - **No ledger.** No history screen, statistics, charts, accounts, income, notes, tags or dates on
   a spend (VISION, non-goals and «Tetto and Saldo»). A feature that needs one is out of scope;
   ask before building anything that looks like it.
