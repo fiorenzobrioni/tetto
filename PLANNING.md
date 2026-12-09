@@ -16,12 +16,13 @@
 
 ## State
 
-- **Released**: nothing yet. 1.0.0 is ready to tag (9 Dec 2026, §11 Phase 7): the tag `v1.0.0` is the owner's, on `main`, after the merge.
+- **Released**: 1.0.0 (9 Dec 2026, `v1.0.0`; §11 Phase 7, and the log, «1.0.0 released»). What comes in after it goes in `CHANGELOG.md`'s `[Unreleased]` section.
 - **Done**: Phase 0, the foundations (5 Nov 2026): green on GitHub, the release workflow rehearsed with the release key, the mark in the owner's colours. Phase 1, the cap engine (5 Nov 2026): `:core:domain` and `:core:data`, 117 tests, green on GitHub (`c762455`, 5 min 29 s). Phase 2, the caps screen and the numpad (5 Nov 2026): `:feature:caps` and the shell, green on GitHub (`4a40d7a`, 6 min 39 s). Phase 3, the first run and Settings (5 Nov 2026): `:feature:onboarding` and `:feature:settings`, 224 tests in all, green on GitHub (`e1f6b0d`, 8 min 16 s). Phase 4, your data and the reminder (5 Nov 2026): `:core:reminder` joins, 313 tests in all. Phase 5, the widgets and the launcher's shortcuts (5 Nov 2026): `:widget` joins, 424 tests in all. Phase 6, the guide, accessibility and polish (6 Nov 2026): `:feature:guide` joins, 447 tests in all, green on GitHub (PR #3). The device checks of Phases 4 to 6, TalkBack and the start-up's measure among them, done on the owner's phone (6 Nov 2026).
 - **Done**: Phase 6b, the one-off cap, the hidden amounts and the lock (7 Nov 2026), with the first run's reminder page; checked on the owner's phone (7 Nov 2026).
 - **Archived**: the steps of Phases 0 to 6b and the log of 5 to 14 Nov 2026, in [`docs/planning/01-5-to-14-nov-2026.md`](docs/planning/01-5-to-14-nov-2026.md) (14 Nov 2026).
 - **Archived**: the log of 14 Nov to 9 Dec 2026, up to 1.0.0's preparation, in [`docs/planning/02-14-nov-to-9-dec-2026.md`](docs/planning/02-14-nov-to-9-dec-2026.md) (9 Dec 2026).
-- **Next**: the tag `v1.0.0` on `main` (the owner), which closes Phase 7.
+- **Done**: Phase 7, the 1.0 release on GitHub (9 Dec 2026).
+- **Next**: no phase scheduled. §15's «Open» holds what is approved to build after 1.0 (the automatic backup into a folder) and what is later («Erase older spends»).
 - **Later, and optional**: Phase 8, Google Play (§11).
 
 ---
@@ -479,8 +480,8 @@ Each phase ends with a merged PR, green CI and its acceptance criteria met. Phas
 
 - [x] `CHANGELOG.md`'s 1.0.0 section; `tetto.versionName=1.0.0`
   - 9 Dec 2026 (the log, «Phase 7: 1.0.0, ready to tag»): the section dated 2026-12-09, written for a reader who arrives at the release page, under a new empty `[Unreleased]`; versionCode 10000.
-- [ ] Tag `v1.0.0`
-  - The tag is the owner's, on `main`, after the merge (and the release workflow's rehearsal there, as the family's); this box is ticked then, with the published APK checked.
+- [x] Tag `v1.0.0`
+  - 9 Dec 2026 (the log, «1.0.0 released»): tagged on `main` at the merge of PR #21, at the owner's word; the release workflow green, the published APK checked.
 - [x] The README's download link and the release key's fingerprint
   - The latest release's link, the release badge and the fingerprint (`28:A0:…:9D:F1`, the same in `keystore/README.md` and `release.yml`) since Phase 0, checked on 9 Dec 2026; Install no longer says there is no release, and the Roadmap's Phase 7 is done (the log, «Phase 7: 1.0.0, ready to tag»).
 - [x] The sister apps' READMEs name Tetto in "The family" (Chiaro, Passo, Tempo, Saldo)
@@ -604,3 +605,11 @@ The log of 5 to 14 Nov 2026, with Phases 0 to 6b, is archived in [`docs/planning
 ### 9 Dec 2026 — The second archive, at the release (owner: release 1.0.0, Phase 7)
 
 The release is the other moment How it is made archives at (the log was at 21 KB, under its ~80 KB). Moved, unchanged, to `docs/planning/02-14-nov-to-9-dec-2026.md`: §15's log from «The first archive» through «Phase 7: 1.0.0, ready to tag», and the six boxes of «Open» it had closed (the cards' finishes and a card's settings on the phone, 1 Dec 2026; the second review, the screens' review, the first run and «The other caps» on the phone, 9 Dec 2026), with a dated line on what stays open. No phase closed in the period: §11 keeps Phase 7, whose tag is still to come, Phase 8 and «Later — Erasing older spends». Here: «Open» keeps its five open boxes, reread, which name entries in either archive; «State» says where the log went. `tools/planning_index.py` written again: the index lists the headings of both archive files. Nothing in the code changed.
+
+### 9 Dec 2026 — 1.0.0 released (owner)
+
+**Tetto 1.0.0 is out** on GitHub, its first release: `v1.0.0` on `2773cf7` (the merge of PR #21), tagged on `main` on 9 Dec 2026 at the owner's word ("tagga tu i repo"), after the owner merged the PR with its CI green. The release workflow is green in every step: the tag matches `tetto.versionName`, the gates, the signed build, the signature against the pinned fingerprint, the body taken from `CHANGELOG.md`'s 1.0.0 section, and the APK, its `.sha256` and the R8 mapping attached. The release is «Latest».
+
+**Checked from the published page**, downloaded: `sha256sum -c` OK; signed by `CN=callbackdev`, certificate SHA-256 `28a0e860…199df1`, the fingerprint of `keystore/README.md` and the README; `versionName 1.0.0`, `versionCode 10000`; no `INTERNET` permission (asked: `POST_NOTIFICATIONS`, `USE_BIOMETRIC`, `RECEIVE_BOOT_COMPLETED`, and the libraries' `WAKE_LOCK`, `ACCESS_NETWORK_STATE`, `FOREGROUND_SERVICE`); no crash page in its manifest, and not debuggable. The release's page has no relative link.
+
+**Phase 7 closes**: its tag box is ticked. It stays in §11 until the next archive. From this release on, the Room schema's version 1 is a contract: every change is a migration with its test.
