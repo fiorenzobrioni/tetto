@@ -16,11 +16,11 @@
 
 ## State
 
-- **Released**: nothing yet.
+- **Released**: nothing yet. 1.0.0 is ready to tag (9 Dec 2026, §11 Phase 7): the tag `v1.0.0` is the owner's, on `main`, after the merge.
 - **Done**: Phase 0, the foundations (5 Nov 2026): green on GitHub, the release workflow rehearsed with the release key, the mark in the owner's colours. Phase 1, the cap engine (5 Nov 2026): `:core:domain` and `:core:data`, 117 tests, green on GitHub (`c762455`, 5 min 29 s). Phase 2, the caps screen and the numpad (5 Nov 2026): `:feature:caps` and the shell, green on GitHub (`4a40d7a`, 6 min 39 s). Phase 3, the first run and Settings (5 Nov 2026): `:feature:onboarding` and `:feature:settings`, 224 tests in all, green on GitHub (`e1f6b0d`, 8 min 16 s). Phase 4, your data and the reminder (5 Nov 2026): `:core:reminder` joins, 313 tests in all. Phase 5, the widgets and the launcher's shortcuts (5 Nov 2026): `:widget` joins, 424 tests in all. Phase 6, the guide, accessibility and polish (6 Nov 2026): `:feature:guide` joins, 447 tests in all, green on GitHub (PR #3). The device checks of Phases 4 to 6, TalkBack and the start-up's measure among them, done on the owner's phone (6 Nov 2026).
 - **Done**: Phase 6b, the one-off cap, the hidden amounts and the lock (7 Nov 2026), with the first run's reminder page; checked on the owner's phone (7 Nov 2026).
 - **Archived**: the steps of Phases 0 to 6b and the log of 5 to 14 Nov 2026, in [`docs/planning/01-5-to-14-nov-2026.md`](docs/planning/01-5-to-14-nov-2026.md) (14 Nov 2026).
-- **Next**: Phase 7, the 1.0 release on GitHub.
+- **Next**: the tag `v1.0.0` on `main` (the owner), which closes Phase 7.
 - **Later, and optional**: Phase 8, Google Play (§11).
 
 ---
@@ -292,7 +292,7 @@ From a cap, its open period's spends and today (`CapStates.of`):
 | `spends` | `id` (PK), `cap_id` (FK → `caps`, `ON DELETE CASCADE`), `amount` (minor units, never 0; below 0 a refund), `added_at` (epoch ms), `period_start` (epoch day) | Index on (`cap_id`, `period_start`); index on `added_at` (the reminder's "today") |
 | `closed_periods` | `cap_id` (FK, cascade), `start`, `end_exclusive` (epoch days; not `end`, a keyword of SQLite's), `cap`, `spent`, `reserve_before`, `reserve_after`, `forgiven` (minor units), `periods` (≥ 1) | PK (`cap_id`, `start`) |
 
-- The schema is exported (`core/data/schemas/`) and committed; every migration from version 1 on has a `MigrationTestHelper` test and an upgrade test from the first release's schema, as Passo's. Never `fallbackToDestructiveMigration`. Version 1 itself is pinned by `SchemaTest`, which builds a database from the exported JSON and opens it with the code (the helper cannot open its database on Windows: CLAUDE.md).
+- The schema is exported (`core/data/schemas/`) and committed; every migration from version 1 on has a `MigrationTestHelper` test and an upgrade test from the first release's schema, as Passo's. Never `fallbackToDestructiveMigration`. Version 1 itself is pinned by `SchemaTest`, which builds a database from the exported JSON and opens it with the code (the helper cannot open its database on Windows: CLAUDE.md). **Version 1 is the first release's schema** (1.0.0, identity hash `37a59cb5…`; checked against the entities on 9 Dec 2026, §15): it never changes in place again, and any change is version 2 with its migration and its tests.
 - Ids are `AUTOINCREMENT`: an id is never reused, so a spend put back by Undo keeps its own.
 - Size: a few thousand spends a year, a few hundred closed periods. Spends of closed periods are kept for the CSV and the backup and never listed (owner, 5 Nov 2026). Kept, so nothing the screens, the cards or the reminder read grows with them (7 Nov 2026): each of their queries goes to its rows by a key or an index (a cap's open period by `(cap_id, period_start)`, a day's or a month's spends by `added_at`, a cap's latest closed lines and its last closed end by the key's order, `LIMIT`ed), pinned by `HistoryVolumeTest` on ten years of a daily cap. The one read that sorts a cap's whole history is the numpad's habits (`lastAmounts`), a few thousand rows at most: left without an index of its own (owner, 7 Nov 2026), since one would cost a schema version.
 
@@ -476,9 +476,14 @@ Each phase ends with a merged PR, green CI and its acceptance criteria met. Phas
 
 ### Phase 7 — Release on GitHub (v1.0.0)
 
-- [ ] `CHANGELOG.md`'s 1.0.0 section; `tetto.versionName=1.0.0`; tag `v1.0.0`
-- [ ] The README's download link and the release key's fingerprint
-- [ ] The sister apps' READMEs name Tetto in "The family" (Chiaro, Passo, Tempo, Saldo)
+- [x] `CHANGELOG.md`'s 1.0.0 section; `tetto.versionName=1.0.0`
+  - 9 Dec 2026 (the log, «Phase 7: 1.0.0, ready to tag»): the section dated 2026-12-09, written for a reader who arrives at the release page, under a new empty `[Unreleased]`; versionCode 10000.
+- [ ] Tag `v1.0.0`
+  - The tag is the owner's, on `main`, after the merge (and the release workflow's rehearsal there, as the family's); this box is ticked then, with the published APK checked.
+- [x] The README's download link and the release key's fingerprint
+  - The latest release's link, the release badge and the fingerprint (`28:A0:…:9D:F1`, the same in `keystore/README.md` and `release.yml`) since Phase 0, checked on 9 Dec 2026; Install no longer says there is no release, and the Roadmap's Phase 7 is done (the log, «Phase 7: 1.0.0, ready to tag»).
+- [x] The sister apps' READMEs name Tetto in "The family" (Chiaro, Passo, Tempo, Saldo)
+  - Each of the four links Tetto in «The family» (checked on 9 Dec 2026).
 - [ ] The log archived, as How it is made says
 
 ### Phase 8 — Google Play (optional, later)
@@ -582,14 +587,14 @@ What is still to decide or to do, in one place, besides the steps of the phases 
 
 The boxes closed until 14 Nov 2026 are in [`docs/planning/01-5-to-14-nov-2026.md`](docs/planning/01-5-to-14-nov-2026.md), with the log they name: «the log» in a box below names an entry there, unless it is dated after the archive (the log below).
 
-- [ ] **«In words» drawn blank the first time it was placed** (the log, «The owner's four requests from the phone»): the cause is not found; the card now logs the reason under `TettoWidget` and says it could not be drawn. If it comes back: the card removed and placed again, then `adb logcat -d -s TettoWidget:* GlanceAppWidget:*`.
+- [ ] **«In words» drawn blank the first time it was placed** (the log, «The owner's four requests from the phone»): the cause is not found; the card now logs the reason under `TettoWidget` and says it could not be drawn. If it comes back: the card removed and placed again, then `adb logcat -d -s TettoWidget:* GlanceAppWidget:*`. Owner, 9 Dec 2026: not seen again since; to evaluate (the log, «Phase 7: 1.0.0, ready to tag»).
 - [ ] **Approved after the review, to build** (the log, «Two features from the review»; owner, 6 Nov 2026): ~~the one-off cap, the hidden amounts and the lock, §11 Phase 6b~~ (built: the log, 7 Nov 2026); **an automatic backup into a folder the reader picks** (written when Tetto is opened and the last is a week old, never in the background), in a session of its own.
 - [ ] **To evaluate, not planned**: a period of two weeks, for a fortnightly pay.
-- [ ] **The second review on the phone** (the log, 7 Nov 2026, «The second review»): a spend with a refund deleted (slides back, the notice) and corrected down (the least); a daily cap turned weekly on a Thursday (the share on the tile, «Cap, 4 days of 7» on the receipt); a yearly cap from 1 January; «less than €1 a day»; «ahead of the days» and the reserve's line on the tiles and the list.
-- [ ] **To propose: a change of currency that leaves refunds above their spends** (the log, 7 Nov 2026, «The third review»): each spend is rescaled on its own (`Rescale`, half up), so two €1.40 spends become ¥1 each and a €2.80 refund ¥3; the period goes below nothing and a later ¥1 is swallowed. Found, not built: the fix is a choice (rescale a period's refunds against its spends, or hold them to them), to ask.
-- [ ] **The screens' review on the phone** (the log, 11 Nov 2026): the caps screen's first row beside the sisters'; the sentence's two voices; a tile's bars level on the phone's own width; the editor (the segments, the one-off's row and its dates on their own page, Save above the keyboard, the bin); a cap's sheet (the pencil, the last periods); «At a glance» with a cap over, in Italian.
-- [ ] **The first run on the phone** (the log, 12 Nov 2026, «The first run reviewed with the family's»): a run that makes caps on a launcher that takes the pin request, with the notifications not yet allowed: the five steps on TalkBack, «Continue» on the amounts and on the card's page once placed, the card's page and the reminder's sliding in; then a run with a card already placed (four steps).
-- [ ] **«The other caps» on the phone** (the log, 14 Nov 2026): «In words» at 2×2, 3×2 and 4×2 with the row on, beside a sister's ring card of the same size (the ring the same); a touch on a cap of the row opens its numpad, on the count the app; the row at the phone's own text size, and in Italian.
+- [x] **The second review on the phone** (the log, 7 Nov 2026, «The second review»): a spend with a refund deleted (slides back, the notice) and corrected down (the least); a daily cap turned weekly on a Thursday (the share on the tile, «Cap, 4 days of 7» on the receipt); a yearly cap from 1 January; «less than €1 a day»; «ahead of the days» and the reserve's line on the tiles and the list. Done by the owner (confirmed on 9 Dec 2026; the log, «Phase 7: 1.0.0, ready to tag»).
+- [ ] **To propose: a change of currency that leaves refunds above their spends** (the log, 7 Nov 2026, «The third review»): each spend is rescaled on its own (`Rescale`, half up), so two €1.40 spends become ¥1 each and a €2.80 refund ¥3; the period goes below nothing and a later ¥1 is swallowed. Found, not built: the fix is a choice (rescale a period's refunds against its spends, or hold them to them), to ask. Owner, 9 Dec 2026: a rare case, to analyse in future (the log, «Phase 7: 1.0.0, ready to tag»).
+- [x] **The screens' review on the phone** (the log, 11 Nov 2026): the caps screen's first row beside the sisters'; the sentence's two voices; a tile's bars level on the phone's own width; the editor (the segments, the one-off's row and its dates on their own page, Save above the keyboard, the bin); a cap's sheet (the pencil, the last periods); «At a glance» with a cap over, in Italian. Done by the owner (confirmed on 9 Dec 2026; the log, «Phase 7: 1.0.0, ready to tag»).
+- [x] **The first run on the phone** (the log, 12 Nov 2026, «The first run reviewed with the family's»): a run that makes caps on a launcher that takes the pin request, with the notifications not yet allowed: the five steps on TalkBack, «Continue» on the amounts and on the card's page once placed, the card's page and the reminder's sliding in; then a run with a card already placed (four steps). Done by the owner (confirmed on 9 Dec 2026; the log, «Phase 7: 1.0.0, ready to tag»).
+- [x] **«The other caps» on the phone** (the log, 14 Nov 2026): «In words» at 2×2, 3×2 and 4×2 with the row on, beside a sister's ring card of the same size (the ring the same); a touch on a cap of the row opens its numpad, on the count the app; the row at the phone's own text size, and in Italian. Done by the owner (confirmed on 9 Dec 2026; the log, «Phase 7: 1.0.0, ready to tag»).
 - [x] **The cards' finishes on the phone** (the log, 1 Dec 2026): each finish on «At a glance» four-by-one and «List» four-by-two, on a colour, on Light and Dark and at 60%; the mark for today on the ring (a gap, not a patch) and on a bar; the glass's thread following the launcher's corner; the settings' four tiles. After the review (the log, 1 Dec 2026, «The finishes reviewed»): the aurora on green, terracotta and ochre, told from Glow at a glance; the glass's thread with no seam where its three pieces meet; a card under 50% opacity, the same finish, thinner; the tiles in one row. Done by the owner on 1 Dec 2026 (the log, «The finishes checked on the phone»).
 - [x] **A card's settings reaching the card, on the phone** (the log, 1 Dec 2026, «A card's settings: the process's work, and settled as they close»): a choice, then «Done» at once; a choice, then back; the opacity dragged, then the home gesture; several choices in a row. Each time the card on the home screen is the one the settings showed last, within a few seconds, with no screen off and on. Done by the owner on 1 Dec 2026 (the log, «A card's settings checked on the phone»).
 - [ ] **Later, not scheduled: «Erase older spends»** (owner, 7 Nov 2026), §11 «Later — Erasing older spends», to build after 1.0 in a session of its own.
@@ -842,3 +847,42 @@ dragged, then the home gesture; several choices in a row, the card on the home s
 the one the settings showed last. On the first app the owner had said of the same work "not
 instant, but better than before": what is left is the time a Glance session takes to draw. The
 box in «Open» is ticked, and the pull request is ready for the owner's merge.
+
+### 9 Dec 2026 — Phase 7: 1.0.0, ready to tag (owner)
+
+**Where it comes from.** The owner approved 1.0.0, the first release, and asked for Phase 7 on a
+branch of its own (`release/v1.0.0`), as the family's first releases: everything but the tag,
+which is the owner's, on `main`, after the merge.
+
+**The version and the notes.** `tetto.versionName=1.0.0` (versionCode 10000). `CHANGELOG.md`'s
+`[Unreleased]` becomes `[1.0.0] - 2026-12-09`, the heading `release.yml` reads, under a new empty
+`[Unreleased]`. Its body is the release page's, for somebody who has never heard of Tetto, in the
+shape of the family's first releases: what Tetto is, the Android it needs and how to check the
+download, what is in it, and private and light. The list is the first version's content, in the
+order a reader meets it, with no wording of an update ("now", "as before"); what had no line yet
+has one (the one-off cap, the caps as a list, the month under the caps, the habits above the
+keys, refunds, the hidden amounts, the lock). No development record beside it, as some of the
+family's first releases had: the Unreleased list was already written in the reader's words, and
+nothing in it needed moving. Nothing that is still open is in the notes: the open boxes stay
+here. The README: Install no longer says there is no release, the Features say what 1.0 does
+(the one-off cap among the periods) and the Roadmap's Phase 7 is done.
+
+**The database is a contract from here.** Checked on 9 Dec 2026: `kspDebugKotlin` run again
+leaves the exported `1.json` untouched (last changed for Phase 6b, `af1b561`), and the identity
+hash Room derives from the entities, `37a59cb55856653bc7a14c3f98873584`, is the file's;
+`@Database(version = 1)`, no destructive fallback. Version 1 is the schema 1.0.0 ships: the
+change in place of 7 Nov 2026 was the last (§5; CLAUDE.md).
+
+**The phone's checks.** The owner confirmed today that four boxes of «Open» are done on the
+phone: «The second review», «The screens' review», «The first run» and «The other caps». They
+are ticked.
+
+**The two issues that stay open, with the owner's word.** «In words» drawn blank the first time
+it was placed: not seen again since, to evaluate. A change of currency that leaves refunds above
+their spends: a rare case, to analyse in future. Both stay in «Open», with the automatic backup,
+the fortnight and «Erase older spends»; none of them is in the release's notes.
+
+**The order from here.** The owner's review of the branch, the merge, the release workflow's
+rehearsal on `main` if wanted, then the tag `v1.0.0` on `main`; after it, Phase 7's tag box is
+ticked with the published APK checked, and «State» says what is released. At the release the log
+is archived (How it is made): the next entry.
