@@ -634,3 +634,5 @@ One run more was left red on 15 Nov on the Android image Robolectric downloads f
 **A deviation from what was said.** The waits were to move to virtual time. These tests run on real threads (DataStore, Room, the reminder's own scope), where a test scheduler has nothing to skip: the limit made a guard is what removes the runner's speed from the result.
 
 **Not built here.** Nothing was compiled on the owner's machine, at his word ("non eseguire compilazioni qui […] le proviamo direttamente su CI"): the proof is the pull request's run, where the copy must be written, and read back by the run after it. There too: `CapShortcutsTest` green on the bare application.
+
+**The pull request's run (#23, 10 Dec 2026).** Green: `spotlessCheck`, and the test tasks of the modules that changed ran for real and passed, `CapShortcutsTest` on its bare application among them. The copy of the images was written (179 MB), and the same job run a second time restored it in two seconds, ran its tests on it and wrote nothing. The modules that did not change took their test results from Gradle's build cache: a run in which no test runs asks for no image.
