@@ -14,7 +14,9 @@ import org.jetbrains.kotlin.gradle.tasks.KotlinJvmCompile
  */
 internal fun Project.configureKotlinAndroid(android: CommonExtension) {
     android.apply {
-        compileSdk = TettoSdk.COMPILE
+        compileSdk {
+            version = release(TettoSdk.COMPILE) { minorApiLevel = TettoSdk.COMPILE_MINOR }
+        }
         defaultConfig.minSdk = TettoSdk.MIN
         defaultConfig.testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
