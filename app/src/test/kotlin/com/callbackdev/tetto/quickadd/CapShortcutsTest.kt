@@ -11,10 +11,19 @@ import com.callbackdev.tetto.core.model.CapIcon
 import com.google.common.truth.Truth.assertThat
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.robolectric.annotation.Config
 import java.util.Locale
 
-/** The launcher's shortcuts (PLANNING.md §8): the first four caps, in the reader's order and words. */
+/**
+ * The launcher's shortcuts (PLANNING.md §8): the first four caps, in the reader's order and words.
+ *
+ * On a bare [Application], not Tetto's own: that one starts [CapShortcuts] as it is created, and
+ * its listener publishes the caps of an empty database, none, from its own thread, whenever the
+ * database answers. Landing between two of a test's own lists it takes them away: the likely
+ * reason of a list that was not the test's on CI (9 Dec 2026: red once, green on the same commit).
+ */
 @RunWith(AndroidJUnit4::class)
+@Config(application = Application::class)
 class CapShortcutsTest {
     private val app = ApplicationProvider.getApplicationContext<Application>()
 

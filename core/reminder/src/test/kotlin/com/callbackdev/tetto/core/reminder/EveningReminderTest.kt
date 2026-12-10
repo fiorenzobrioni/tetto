@@ -275,9 +275,13 @@ class EveningReminderTest {
         awaitAlarm { it == null }
     }
 
-    /** Waits, in real time, for the one alarm (or none) [expected] describes. */
+    /**
+     * Waits, in real time, for the one alarm (or none) [expected] describes. The minute is not a
+     * measure: it ends a wait that would never end. Five seconds were one, and twice on CI the wait
+     * took longer (1 Dec 2026: red, then green on the same commit).
+     */
     private suspend fun awaitAlarm(expected: (Long?) -> Boolean) {
-        withTimeout(5_000) {
+        withTimeout(60_000) {
             while (!expected(alarms.scheduledAlarms.singleOrNull()?.triggerAtTime)) delay(10)
         }
     }
