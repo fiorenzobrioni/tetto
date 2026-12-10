@@ -177,6 +177,7 @@ class CapsViewModelTest {
     }
 
     private companion object {
-        const val TIMEOUT = 5_000L
+        /** Not a measure: it ends a wait that would never end, on a runner however busy. */
+        const val TIMEOUT = 60_000L
     }
 }

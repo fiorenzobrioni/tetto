@@ -613,3 +613,24 @@ The release is the other moment How it is made archives at (the log was at 21 KB
 **Checked from the published page**, downloaded: `sha256sum -c` OK; signed by `CN=callbackdev`, certificate SHA-256 `28a0e860…199df1`, the fingerprint of `keystore/README.md` and the README; `versionName 1.0.0`, `versionCode 10000`; no `INTERNET` permission (asked: `POST_NOTIFICATIONS`, `USE_BIOMETRIC`, `RECEIVE_BOOT_COMPLETED`, and the libraries' `WAKE_LOCK`, `ACCESS_NETWORK_STATE`, `FOREGROUND_SERVICE`); no crash page in its manifest, and not debuggable. The release's page has no relative link.
 
 **Phase 7 closes**: its tag box is ticked. It stays in §11 until the next archive. From this release on, the Room schema's version 1 is a contract: every change is a migration with its test.
+
+### 10 Dec 2026 — CI runs that fail and pass on a re-run (owner)
+
+**The request.** "In questi 5 repo capita ogni tanto che la CI generi questo errore ma che se riavvio tutto termina con successo […] Vorrei risolverlo una volta per tutte." The five are the family's; this is Tetto's part.
+
+**What was there.** Two runs re-run and then green, and neither was the network:
+
+- **`EveningReminderTest`, "started, the alarm follows the setting and its time by itself"** (1 Dec 2026, red in two runs, one re-run green): it waits in real time for the alarm, on DataStore's and the reminder's own threads, and gave the wait five seconds. Both times the wait took longer. Nothing in the reminder is wrong that the logs show: each change of the setting arms it again from the setting as it is then, under one lock.
+- **`CapShortcutsTest`, "a new order, a new name, or fewer caps reach the launcher"** (9 Dec 2026): the test ran on Tetto's own application, which starts `CapShortcuts` as it is created; that listener publishes the caps of an empty database, none, from its own thread, whenever the database answers. Between two of the test's own lists, it takes them away. This is read from the code, not seen: the run's report did not keep the list the test found.
+
+One run more was left red on 15 Nov on the Android image Robolectric downloads from Maven Central (429); since CI resolves through Google's mirror (1 Dec 2026) it has not happened again. `DataViewModelTest`'s red of 6 Nov was `Dispatchers.Main` reset under a ViewModel still at work, corrected that day (`RealMainThread`).
+
+**What changes.**
+
+- **`CapShortcutsTest` runs on a bare `Application`**: what it tests is `publish`, and nothing else publishes beside it.
+- **A real-time wait's limit is a guard against a wait that never ends, not a measure**: one minute where it was five seconds, in `EveningReminderTest`, `CapsRepositoryTest`, `CapsViewModelTest`, `QuickAddViewModelTest` and `OnboardingViewModelTest`. A test that passes takes no longer; one that fails says so after a minute. `CapsRepositoryTest`'s quiet window, which proves that nothing comes, is not a limit of this kind and stays at 600 ms.
+- **The images.** Robolectric downloads the Android image its tests run on while they run, into `~/.m2`, outside Gradle's cache, so every run fetched it again. The workflows now keep that folder between runs (`actions/cache`): the copy is named after the images it holds, so a new one is written only when the tests asked for an image that was missing, and only after tests that passed; a branch reads its own or `main`'s; `release.yml` only reads. Without a copy the images are downloaded as before, through the mirror: the cache removes nearly every download, the mirror stays underneath.
+
+**A deviation from what was said.** The waits were to move to virtual time. These tests run on real threads (DataStore, Room, the reminder's own scope), where a test scheduler has nothing to skip: the limit made a guard is what removes the runner's speed from the result.
+
+**Not built here.** Nothing was compiled on the owner's machine, at his word ("non eseguire compilazioni qui […] le proviamo direttamente su CI"): the proof is the pull request's run, where the copy must be written, and read back by the run after it. There too: `CapShortcutsTest` green on the bare application.

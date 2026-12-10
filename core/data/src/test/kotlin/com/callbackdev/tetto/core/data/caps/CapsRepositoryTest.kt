@@ -892,7 +892,9 @@ class CapsRepositoryTest {
     private companion object {
         /** Room registers a new listener on its own thread: a moment before the first write. */
         const val LISTEN_MILLIS = 300L
-        const val WAIT_MILLIS = 5_000L
+
+        /** Not a measure: it ends a wait that would never end, on a runner however busy. */
+        const val WAIT_MILLIS = 60_000L
         const val QUIET_MILLIS = 600L
     }
 }
