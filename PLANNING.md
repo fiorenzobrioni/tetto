@@ -595,6 +595,7 @@ The boxes closed until 9 Dec 2026 are in the archive, with the log they name: un
 - [ ] **To evaluate, not planned**: a period of two weeks, for a fortnightly pay.
 - [ ] **To propose: a change of currency that leaves refunds above their spends** (the log, 7 Nov 2026, «The third review»): each spend is rescaled on its own (`Rescale`, half up), so two €1.40 spends become ¥1 each and a €2.80 refund ¥3; the period goes below nothing and a later ¥1 is swallowed. Found, not built: the fix is a choice (rescale a period's refunds against its spends, or hold them to them), to ask. Owner, 9 Dec 2026: a rare case, to analyse in future (the log, «Phase 7: 1.0.0, ready to tag»).
 - [ ] **Later, not scheduled: «Erase older spends»** (owner, 7 Nov 2026), §11 «Later — Erasing older spends», to build after 1.0 in a session of its own.
+- [ ] **On a device (owner): the build after the new build environment** (the log, 10 Dec 2026, «The build environment at the day's level»): the release APK of CI's run on `main`, installed over the one in use, before the next tag. The pages open and scroll, the widgets redraw, a card's settings reach the card, nothing is lost of what was saved. What to look for is a crash only the minified build has (R8 is AGP 9.5's) and a Material component that changed its look (Material 3 1.5.0).
 
 ---
 
@@ -636,3 +637,13 @@ One run more was left red on 15 Nov on the Android image Robolectric downloads f
 **Not built here.** Nothing was compiled on the owner's machine, at his word ("non eseguire compilazioni qui […] le proviamo direttamente su CI"): the proof is the pull request's run, where the copy must be written, and read back by the run after it. There too: `CapShortcutsTest` green on the bare application.
 
 **The pull request's run (#23, 10 Dec 2026).** Green: `spotlessCheck`, and the test tasks of the modules that changed ran for real and passed, `CapShortcutsTest` on its bare application among them. The copy of the images was written (179 MB), and the same job run a second time restored it in two seconds, ran its tests on it and wrote nothing. The modules that did not change took their test results from Gradle's build cache: a run in which no test runs asks for no image.
+
+### 10 Dec 2026 — The build environment at the day's level (owner)
+
+**The request.** The owner asked for the five repos of the family "allineati a gradle, file di progetto, sdk e altro consigliati da Google alla data attuale", and gave the go to the levels proposed ("Ok, parti con questo piano e targetSdk 37 per tutti i repo"; Tetto compiles for and targets 37 already).
+
+**What moves.** Gradle 9.8.0 to **9.8.2** (the wrapper's jar is that release's, its SHA-256 the one Gradle publishes), AGP 9.4.1 to **9.5.3**, Kotlin 2.4.20 to **2.4.21**, KSP 2.3.12 to **2.3.15**, the Compose BOM 2026.09.00 to **2026.12.00** (Compose 1.13.1, Material 3 1.5.0), lifecycle 2.11.1, Navigation 3 1.2.2, DataStore 1.3.0, Hilt 2.61, kotlinx.serialization 1.13.0, Robolectric 4.18.1, Spotless 8.12.0. Every number was read that day from Google's Maven, Maven Central and Gradle's own list.
+
+**Left where it is, on purpose.** **Kotlin 2.5.0** (2 Dec 2026): its own table of tested versions stops at AGP 9.4.1 and Gradle 9.8.1, and neither KSP nor Hilt names it yet; it is for its first patch. **Gradle 9.9.4**, the newest: AGP 9.5 asks for 9.6.0 and AGP 9.6 will ask for 9.8.2, which is where this stops. **WorkManager** stays at the version proven on the phone under the widgets. **Room 3** is a new package and a migration of its own, not a version. Hilt 2.61 turns two validations on by default (duplicate keys of a map multibinding, `@AssistedInject`): a compile error if the code had one, which the run tells.
+
+**Not built here.** Nothing was compiled on the owner's machine, at his word for this session ("lasciamo che compili sempre la CI"): the pull request's run is the proof of the build, the tests and lint. It is not the proof of the app: a new R8 and three months of Compose are in the APK, and no run starts it. Hence the box in «Open».
