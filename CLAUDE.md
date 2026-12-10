@@ -69,7 +69,7 @@ an answer the owner has not given.
 Stack: Kotlin 2.4 (compiled by AGP 9's built-in Kotlin), Compose Material 3, Hilt, Room (KSP),
 DataStore, kotlinx.serialization, Glance, WorkManager (Glance's, pinned); Gradle 9.8 / AGP 9.5,
 version catalog in `gradle/libs.versions.toml`, convention plugins in `build-logic/`.
-Package/applicationId: `com.callbackdev.tetto`. minSdk 34, compile/targetSdk 37 (the family's;
+Package/applicationId: `com.callbackdev.tetto`. minSdk 34, compileSdk 37.2 and targetSdk 37 (the family's;
 owner, 5 Nov 2026). Java 21.
 
 - Build debug APK: `./gradlew :app:assembleDebug` (output: `app/build/outputs/apk/debug/app-debug.apk`)
