@@ -1,12 +1,14 @@
 package com.callbackdev.tetto.widget
 
 import com.google.common.truth.Truth.assertThat
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.async
 import kotlinx.coroutines.test.runTest
 import org.junit.After
 import org.junit.Test
 
 /** Whatever asks for a redraw stays until the cards have drawn it, and no longer than it said. */
+@OptIn(ExperimentalCoroutinesApi::class)
 class WidgetRefreshTest {
     @After
     fun forgetTheCards() = WidgetRefresh.forget(intArrayOf(CARD, OTHER))

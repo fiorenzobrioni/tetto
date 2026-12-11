@@ -27,9 +27,10 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.SheetValue
 import androidx.compose.material3.SuggestionChip
 import androidx.compose.material3.Text
-import androidx.compose.material3.rememberModalBottomSheetState
+import androidx.compose.material3.rememberBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -96,7 +97,11 @@ fun NumpadSheet(
     refund: Boolean = false,
     amounts: List<Money> = emptyList(),
 ) {
-    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+    // Open or closed, never half open.
+    val sheetState = rememberBottomSheetState(
+        initialValue = SheetValue.Hidden,
+        enabledValues = setOf(SheetValue.Hidden, SheetValue.Expanded),
+    )
     ModalBottomSheet(onDismissRequest = onDismiss, sheetState = sheetState) {
         Numpad(state, currency, onConfirm, onOpenCap, correcting = correcting, refund = refund, amounts = amounts)
     }
@@ -236,12 +241,12 @@ internal fun NumpadContent(
             val preview = if (refund) SpendPreview.ofRefund(base, input.amount) else SpendPreview.of(base, input.amount)
             Text(
                 when {
-                    tooMuch && refundMost != null -> stringResource(
+                    tooMuch -> stringResource(
                         R.string.preview_refund_most,
                         format.full(refundMost),
                     )
 
-                    tooLittle && spendLeast != null -> stringResource(
+                    tooLittle -> stringResource(
                         R.string.preview_spend_least,
                         format.full(spendLeast),
                     )
