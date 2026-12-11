@@ -687,3 +687,19 @@ One run more was left red on 15 Nov on the Android image Robolectric downloads f
 **Measured**, on a runner and with nothing from the cache: the compiler's warnings 10 from 37 (32 before the build environment); lint 9 warnings and a hint from 13 and a hint; formatting; 698 tests green on the new rule at the first run; the README's nine pictures drawn there and equal, pixel for pixel, to the nine the same runner draws from `main`, the four sheets' among them (a cap's sheet, the numpad).
 
 **Not built here.** Nothing was compiled on the owner's machine: throwaway branches on GitHub's runners, deleted after.
+
+### 11 Dec 2026 — The tests on Android 17's image (owner)
+
+**The request.** The third of the three agreed that day ("Ok parti"): the tests ran on Android 15's image (`sdk=35`) while the app targets 37; on the image of what the app targets, a difference shows in a test before it shows on a phone.
+
+**What changes.** `sdk=37` in the nine `robolectric.properties`. 700 tests green there (698, and one new on two images).
+
+**What failed there, and why: a range of days in British English.** Two tests of the 698, for one thing. The app does not write a range of days itself: it asks the platform (`DateUtils.formatDateRange`, in `rangeWords` and in Settings' month), so a cap says its days as the phone's other apps do. Measured that day on the three images, character by character: British English writes a range inside one month as «19–25 Oct» on Android 15 and 16 and as «19 – 25 Oct» on Android 17, the dash between thin spaces (U+2009), as it already stood across two months («26 Oct – 1 Nov») on all three. Italian («19–25 ott», «26 ott – 01 nov») and American English («Oct 19 – 25») are the same on the three. The two tests spelled the old form: `CapWordsTest` (the last periods' lines) and `OneOffScreensTest` (the editor's «Once» row, «10 – 20 Nov · 11 days») now spell today's, and a new test in `CapWordsTest` holds both forms, each on its image (`@Config(sdk = [35, 37])`), so the day the form changes again a test says where. Nothing in the app changed: a phone on Android 15 or 16 writes the old form, one on Android 17 the new, each as its own Android does.
+
+**The README's nine pictures, drawn again on Android 17's image** (by a runner, twice: the two runs equal pixel for pixel, `widgets.png` too, which is a level of 255 from the committed one in some hundred pixels, the 10 Dec entry's runner against the machine that made it). Each was looked at beside the one it replaces. The words, the figures, the colours and what each screen holds are the same; what differs is the text's height: a line in the app's Google Sans is a pixel or two taller there, so what stands under it is a few pixels lower by the foot of a screen (measured: six at most, in the cap's sheet, of 1 704; one or two in the list and in Settings). Nothing is cut that was whole and nothing wraps that did not. Tempo measured the same thing that day (its §15): on Android 17's image the platform gives a line of the bundled Google Sans more height than the font's own table says, and Inter and the phone's own face measure the same; the cause was not found. The cards (`widgets.png`) did not move. The pictures are in American English, so the range's new form is not in them.
+
+**What a run cannot say.** Whether a phone on Android 17 gives the text that pixel more, as its image does. Nothing in Tetto waits on it: every test that measures what a screen or a card holds passes on the image, and the screens scroll.
+
+**CLAUDE.md** says which image the tests run on, and which test names another.
+
+**Not built here.** Nothing was compiled on the owner's machine: throwaway branches on GitHub's runners, deleted after.

@@ -162,7 +162,10 @@ class OneOffScreensTest {
         compose.onNodeWithText("Choose the first and the last day").assertExists()
         compose.onNodeWithTag(CapsTags.EDITOR_SAVE).assertIsNotEnabled()
         draft = draft.copy(dates = DateRange(LocalDate.of(2026, 11, 10), LocalDate.of(2026, 11, 21)))
-        compose.onNodeWithText("10–20 Nov · 11 days", substring = true, useUnmergedTree = true).assertExists()
+        // The dash between thin spaces, as Android writes a range of days in British English since 17.
+        compose
+            .onNodeWithText("10\u2009–\u200920 Nov · 11 days", substring = true, useUnmergedTree = true)
+            .assertExists()
         compose.onNodeWithTag(CapsTags.EDITOR_SAVE).assertIsEnabled()
         compose.assertAccessible()
         compose.writeScreenshot("editor-once")
