@@ -109,6 +109,7 @@
     <string name="sheet_cap">Tetto</string>
     <plurals name="sheet_cap_partial">
         <item quantity="one">Tetto, %1$d giorno su %2$d</item>
+        <item quantity="many">Tetto, %1$d giorni su %2$d</item>
         <item quantity="other">Tetto, %1$d giorni su %2$d</item>
     </plurals>
     <string name="sheet_reserve">Riserva</string>
@@ -120,6 +121,7 @@
     <string name="sheet_receipt_cap">tetto di %s</string>
     <plurals name="sheet_receipt_cap_partial">
         <item quantity="one">tetto di %1$s per %2$d giorno su %3$d</item>
+        <item quantity="many">tetto di %1$s per %2$d giorni su %3$d</item>
         <item quantity="other">tetto di %1$s per %2$d giorni su %3$d</item>
     </plurals>
     <string name="sheet_receipt_reserve">più %s di riserva</string>

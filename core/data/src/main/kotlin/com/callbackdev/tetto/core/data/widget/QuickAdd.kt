@@ -3,7 +3,7 @@ package com.callbackdev.tetto.core.data.widget
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
-import android.net.Uri
+import androidx.core.net.toUri
 
 /**
  * The door to the numpad over the home screen (PLANNING.md §7, Taps; §8, the launcher's shortcuts):
@@ -24,7 +24,7 @@ object QuickAdd {
      */
     fun intent(context: Context, capId: Long): Intent = Intent(Intent.ACTION_VIEW)
         .setComponent(ComponentName(context.packageName, ACTIVITY))
-        .setData(Uri.parse("tetto://cap/$capId"))
+        .setData("tetto://cap/$capId".toUri())
         .putExtra(EXTRA_CAP_ID, capId)
         .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK or Intent.FLAG_ACTIVITY_NO_ANIMATION)
 }
