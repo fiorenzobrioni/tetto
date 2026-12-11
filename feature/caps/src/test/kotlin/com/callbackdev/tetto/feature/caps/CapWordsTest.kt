@@ -1,5 +1,6 @@
 package com.callbackdev.tetto.feature.caps
 
+import android.os.Build
 import androidx.compose.foundation.layout.Column
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -12,6 +13,7 @@ import com.callbackdev.tetto.core.designsystem.format.rememberMoneyFormat
 import com.callbackdev.tetto.core.domain.cap.SpendPreview
 import com.callbackdev.tetto.core.model.AppCurrency
 import com.callbackdev.tetto.core.model.CapIcon
+import com.callbackdev.tetto.core.model.DateRange
 import com.callbackdev.tetto.core.model.Pace
 import com.callbackdev.tetto.core.model.PeriodKind
 import com.callbackdev.tetto.feature.caps.CapsSample.euros
@@ -175,11 +177,30 @@ class CapWordsTest {
         // A range's dash stands between thin spaces, the locale's typography: compared as plain ones.
         assertThat(lines.map { it?.replace(Regex("[\\u2009\\u202F\\u00A0]"), " ") }).containsExactly(
             "26 Oct – 1 Nov: €16 of €20, +€4 to the reserve",
-            "19–25 Oct: €26 of €20, €6 from the reserve",
-            "1–31 Oct: €130 of €100, €30 forgiven",
+            "19 – 25 Oct: €26 of €20, €6 from the reserve",
+            "1 – 31 Oct: €130 of €100, €30 forgiven",
             "28 Sept – 18 Oct: nothing spent in 3 weeks, the reserve at €20",
             "4 Nov: €20 of €20",
         ).inOrder()
+    }
+
+    /**
+     * A range of days is the platform's to write, and British English changed one inside a month with
+     * Android 17: "19–25 Oct" until Android 16, "19 – 25 Oct" since, the dash between thin spaces as it
+     * already stood across two months. The app asks the platform, so a cap says its days as the phone's
+     * other apps do: both forms are held here, each on its image.
+     */
+    @Test
+    @Config(sdk = [35, 37])
+    fun `a range of days is written as the phone's Android writes it`() {
+        val range = words {
+            listOf(
+                rangeWords(DateRange(LocalDate.of(2026, 10, 19), LocalDate.of(2026, 10, 26)), today),
+                rangeWords(DateRange(LocalDate.of(2026, 10, 26), LocalDate.of(2026, 11, 2)), today),
+            )
+        }
+        val inAMonth = if (Build.VERSION.SDK_INT >= ANDROID_17) "19\u2009–\u200925 Oct" else "19–25 Oct"
+        assertThat(range).containsExactly(inAMonth, "26 Oct\u2009–\u20091 Nov").inOrder()
     }
 
     @Test
@@ -217,3 +238,6 @@ class CapWordsTest {
         ).inOrder()
     }
 }
+
+/** Android 17's API level: the first whose British English writes a range inside a month with spaces. */
+private const val ANDROID_17 = 37

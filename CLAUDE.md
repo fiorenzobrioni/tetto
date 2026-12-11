@@ -74,6 +74,10 @@ owner, 5 Nov 2026). Java 21.
 
 - Build debug APK: `./gradlew :app:assembleDebug` (output: `app/build/outputs/apk/debug/app-debug.apk`)
 - All unit tests: `./gradlew test`
+- The Robolectric tests run on Android 17's image (`sdk=37` in each module's
+  `robolectric.properties`, since 11 Dec 2026), and the README's pictures are drawn on it. A test
+  names another image only where the image is its subject: `CapWordsTest` holds the two ways
+  British English writes a range of days, which changes with Android 17.
 - One module: `./gradlew :core:domain:test`; one class: `--tests "com.callbackdev.tetto.core.domain.period.PeriodCalendarTest"`
 - Lint (every module, via `checkDependencies`): `./gradlew :app:lintDebug`
 - Format: `./gradlew spotlessApply` (CI runs `spotlessCheck`; rules in `.editorconfig`)
