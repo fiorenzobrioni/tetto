@@ -596,7 +596,7 @@ The boxes closed until 9 Dec 2026 are in the archive, with the log they name: un
 - [ ] **To propose: a change of currency that leaves refunds above their spends** (the log, 7 Nov 2026, «The third review»): each spend is rescaled on its own (`Rescale`, half up), so two €1.40 spends become ¥1 each and a €2.80 refund ¥3; the period goes below nothing and a later ¥1 is swallowed. Found, not built: the fix is a choice (rescale a period's refunds against its spends, or hold them to them), to ask. Owner, 9 Dec 2026: a rare case, to analyse in future (the log, «Phase 7: 1.0.0, ready to tag»).
 - [ ] **Later, not scheduled: «Erase older spends»** (owner, 7 Nov 2026), §11 «Later — Erasing older spends», to build after 1.0 in a session of its own.
 - [ ] **On a device (owner): the build after the new build environment** (the log, 10 Dec 2026, «The build environment at the day's level»): the release APK of CI's run on `main`, installed over the one in use, before the next tag. The pages open and scroll, the widgets redraw, a card's settings reach the card, nothing is lost of what was saved. What to look for is a crash only the minified build has (R8 is AGP 9.5's) and a Material component that changed its look (Material 3 1.5.0).
-- [ ] **On a device (owner): the cards on WorkManager 2.12.0** (the log, 11 Dec 2026, «After the new build environment: the code checked, and WorkManager 2.12.0»): with the APK of the pull request's run, or of `main`'s once this is there. A card added to the home screen draws and never stays on the loading spinner (what 2.7.1 did on this phone); a spend added in the app, and one from a card's numpad, reach both cards at once; a card's settings reach the card; the cards are right the morning after (the midnight's redraw) and after a restart of the phone.
+- [ ] **On a device (owner): the cards on WorkManager 2.12.0** (the log, 11 Dec 2026, «After the new build environment: the code checked, and WorkManager 2.12.0»): with the APK of the pull request's run, or of `main`'s once this is there. A card added to the home screen draws and never stays on the loading spinner (what 2.7.1 did on this phone); a spend added in the app, and one from a card's numpad, reach both cards at once; a card's settings reach the card; the cards are right the morning after (the midnight's redraw) and after a restart of the phone. **Done by the owner on 11 Dec 2026, but the morning after** (the log, that day, «WorkManager 2.12.0 on the phone»), on an APK of CI's run 121, pull request #27's, which holds the three steps; the restart tried too. Open for the morning after alone.
 
 ---
 
@@ -703,3 +703,11 @@ One run more was left red on 15 Nov on the Android image Robolectric downloads f
 **CLAUDE.md** says which image the tests run on, and which test names another.
 
 **Not built here.** Nothing was compiled on the owner's machine: throwaway branches on GitHub's runners, deleted after.
+
+### 11 Dec 2026 — WorkManager 2.12.0 on the phone (owner)
+
+**What the owner said**, the same day, before the merge: "Ho fatto tutti i test a parte quello del mattino dopo. Ho provato anche il riavvio. Ho provato l'apk della Android CI #121." Run 121 is pull request #27's (commit `f53b742`), so the APK holds the three steps of that day: WorkManager 2.12.0, the cleaning, the tests on Android 17's image.
+
+**What it closes.** The box's checks but one: a card added draws and does not stay on the spinner, a spend reaches the cards from the app and from a card's numpad, a card's settings reach the card, the cards are right after a restart. He named no fault in any of them, and asked to merge; they are written as passed on that. The four sheets and the opacity's slider, which the cleaning moved to Material 3 1.5's new calls, were under his fingers in the same APK (the numpad, a card's settings).
+
+**Still open.** The morning after (the midnight's redraw): the box stays open for it alone. The box of 10 Dec (the minified build after the new build environment) is not touched: he did not say which of the run's two APKs he installed, the debug one or the minified.
