@@ -372,7 +372,7 @@ The owner asked (5 Nov 2026) that this card have **the ring of Passo's and Tempo
 
 - **One cell wide** (under 120 dp): the cell's shorter side less 8 dp on each side, between 36 and 104 dp.
 - **One row** (under 150 dp tall): the height inside the snug insets, but never so wide that the words beside it keep less than 84 dp (the width less 14 dp on each side, the 12 dp gap and those 84 dp), between 44 and 56 dp.
-- **Two rows and up**: the card's inner height less **a budgeted band of words**, never measured, at 1.32 em a line and the reader's text size: a 34 sp line and three 16 sp lines under 230 dp wide (108.24 dp at the default size), a 34 sp line and two from 230 dp (87.12 dp), where a sentence that takes two lines on two cells takes one; a 34 sp line and one (66 dp) where the reader hides the sentence. Between 44 dp and the smaller of the card's inner width and the ceiling (the larger of 104 dp and 45% of the card's inner height and width), rounded down to a quarter of a dp.
+- **Two rows and up**: the card's inner height less **a budgeted band of words**, never measured, at 1.32 em a line and the reader's text size: a 34 sp line and three 16 sp lines under 230 dp wide (108.24 dp at the default size), a 34 sp line and two from 230 dp (87.12 dp), where a sentence that takes two lines on two cells takes one; a 34 sp line and one (66 dp) where the reader hides the sentence. Between 44 dp and the smaller of the card's inner width and the ceiling (the larger of 104 dp and 45% of the card's inner height and width), rounded down to a quarter of a dp; never under 44 dp, on a card with less than that inside its insets (under 72 dp wide) too: such a card is one cell and draws the cell's circle, but the tall one is asked of every card.
 
 At the family's reference grants (one cell 85 dp; rows 85, 189 and 293 dp tall; two, three and four cells 159, 250 and 340 dp wide), the numbers both sisters' tests pin and Tetto's pin too:
 
@@ -726,3 +726,17 @@ One run more was left red on 15 Nov on the Android image Robolectric downloads f
 **Verified here**: the tests of `:widget` and `:core:designsystem`, the gallery of the finishes looked at, the README's pictures drawn again and unchanged. `GroundPainterTest` has three new measures: no stripe down a pane, every row of the painted card at its own colour in all three channels at 100% and at 60%, and the weight the sizes of an update share. The whole suite, lint and the minified build are CI's run on the branch.
 
 **Not seen here**: a phone. A box in Open.
+
+### 23 Dec 2026 — «At a glance» under 72 dp wide (owner)
+
+**The request.** A bug found and corrected in Saldo, in the arithmetic the family shares: a ring card less than 72 dp wide fails. The owner asked to check it here and correct it.
+
+**It was here.** `GlanceFit.tallCircle` held the circle between 44 dp and the card's inner width, and under 72 dp (44 and the two 14 dp insets) the second is the smaller: `coerceIn` throws on an empty range. Such a card is one cell and never draws the tall circle, but `WordsParts.spec` asks `tallNameBeside` of every card, whatever its form. The providers allow a cell down to 40 dp, so a dense grid or a large display size reaches it.
+
+**What it did here**, read in the code and not seen on a phone: «At a glance» said "This card could not be drawn" (`WidgetFailure`), and its settings' preview stayed empty, since `CardPreview` catches a composition that throws. The other cards and the midnight alarm were not stopped: Glance draws each card in a session of its own, and the alarm is armed when the caps are read, before the drawing. So Saldo's second correction, each card drawn on its own, has nothing to change here. «List» never asks for the circle.
+
+**Built.** The range's end is never under its start. No circle changes at 72 dp and over, so the family's circle is as it was.
+
+**Tests.** `GlanceFitTest`: every cell from 40 to 119 dp wide has its plan, with the sentence and without. `WidgetFitTest`: both cards drawn at 40, 57, 65 and 71 dp wide, from 40 to 293 dp tall.
+
+**Not built here.** Nothing was compiled or run on the owner's machine, at their request: the tests, lint and formatting are CI's run on the pull request.

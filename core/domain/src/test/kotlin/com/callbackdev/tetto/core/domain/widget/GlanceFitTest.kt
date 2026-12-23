@@ -96,6 +96,22 @@ class GlanceFitTest {
         assertThat(tall.cellFigure).isEqualTo(0)
     }
 
+    /** A dense grid or a large display size grants less than the 72 dp a tall card's circle needs. */
+    @Test
+    fun `a cell narrower than the smallest tall circle's card still has its plan`() {
+        for (width in 40..119) {
+            for (height in 40..400 step 10) {
+                for (sentence in listOf(true, false)) {
+                    val spec = words(width.toFloat(), height.toFloat(), scale = 1.3f, sentence = sentence)
+                    // The caller asks it of every card, whatever its form.
+                    GlanceFit.tallNameBeside(spec)
+                    assertThat(GlanceFit.wordsPlan(spec).form).isEqualTo(WordsForm.CELL)
+                }
+            }
+        }
+        assertThat(GlanceFit.tallCircle(71f, 189f, 1f)).isEqualTo(GlanceFit.TALL_CIRCLE_MIN)
+    }
+
     @Test
     fun `one cell takes the shorter figure when the fuller is too wide`() {
         val plan = GlanceFit.wordsPlan(words(85f, 189f, cellFigureEms = listOf(9f, 2f)))

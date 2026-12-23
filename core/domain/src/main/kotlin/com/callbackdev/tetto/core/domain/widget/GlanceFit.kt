@@ -223,7 +223,9 @@ object GlanceFit {
             width < WIDE_BAND_MIN_WIDTH -> TALL_WORDS_BAND
             else -> WIDE_WORDS_BAND
         }
-        val most = minOf(tallCeiling(innerHeight, innerWidth), innerWidth)
+        // A card under 72 dp has less than the smallest circle inside its insets. It is one cell wide
+        // and takes [cellCircle], but it is asked here too: an answer, never an empty range.
+        val most = maxOf(TALL_CIRCLE_MIN, minOf(tallCeiling(innerHeight, innerWidth), innerWidth))
         return quarterPoint((innerHeight - band * LINE_BOX_EM * fontScale).coerceIn(TALL_CIRCLE_MIN, most))
     }
 
