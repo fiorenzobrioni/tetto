@@ -15,6 +15,8 @@ All notable changes to Tetto are documented here. The format follows
 - **The widgets' finishes without bands.** Glass had a greyish stripe a third of the way down, and
   every finish showed faint steps in its shading. The light now runs in one smooth curve and is
   painted at the card's own pixels.
+- **«At a glance» on a very narrow cell.** On a dense home-screen grid, or with a large display
+  size, a card less than 72 dp wide said it could not be drawn. It now shows its ring there too.
 
 ## [1.0.0] - 2026-12-09
 

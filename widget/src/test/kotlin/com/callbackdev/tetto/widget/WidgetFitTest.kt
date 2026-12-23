@@ -6,6 +6,7 @@ import android.widget.FrameLayout
 import android.widget.ImageView
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.unit.DpSize
+import androidx.compose.ui.unit.dp
 import androidx.glance.appwidget.ExperimentalGlanceRemoteViewsApi
 import androidx.glance.appwidget.GlanceRemoteViews
 import androidx.test.core.app.ApplicationProvider
@@ -193,6 +194,23 @@ class WidgetFitTest {
             look = WidgetLook(showOthers = true, showSentence = false),
         )
         assertThat(ringSide(Grants.FourByTwo) { WordsCardContent(bare) }).isWithin(0.5f).of(73.75f)
+    }
+
+    /**
+     * A dense grid or a large display size grants a cell under 72 dp, down to the 40 dp the
+     * providers allow: both cards are drawn there, never a drawing that throws.
+     */
+    @Test
+    fun `both cards are drawn at every width a launcher may grant one cell`() {
+        val looks = listOf(WidgetLook(), WidgetLook(showSentence = false), WidgetLook(showOthers = true))
+        val models = looks.map { WidgetSamples.model(context, words = true, currency = euro, look = it) }
+        listOf(40, 57, 65, 71).forEach { width ->
+            listOf(40, 85, 189, 293).forEach { height ->
+                val size = DpSize(width.dp, height.dp)
+                models.forEach { model -> renderCard(context, size) { WordsCardContent(model) } }
+                renderCard(context, size) { GlanceCardContent(models.first()) }
+            }
+        }
     }
 
     /**
