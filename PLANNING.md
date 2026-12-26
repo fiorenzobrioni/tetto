@@ -22,7 +22,7 @@
 - **Archived**: the steps of Phases 0 to 6b and the log of 5 to 14 Nov 2026, in [`docs/planning/01-5-to-14-nov-2026.md`](docs/planning/01-5-to-14-nov-2026.md) (14 Nov 2026).
 - **Archived**: the log of 14 Nov to 9 Dec 2026, up to 1.0.0's preparation, in [`docs/planning/02-14-nov-to-9-dec-2026.md`](docs/planning/02-14-nov-to-9-dec-2026.md) (9 Dec 2026).
 - **Done**: Phase 7, the 1.0 release on GitHub (9 Dec 2026).
-- **Next**: no phase scheduled. §15's «Open» holds what is approved to build after 1.0 (the automatic backup into a folder) and what is later («Erase older spends»).
+- **Next**: no phase scheduled. §15's «Open» holds what is later («Erase older spends»).
 - **Later, and optional**: Phase 8, Google Play (§11).
 
 ---
@@ -321,7 +321,7 @@ One `WidgetLook` per `appWidgetId`: the card's ground (light, dark, system, one 
 
 ### Backup
 
-- **Android's backup** (`data_extraction_rules.xml`, cloud copy and device transfer): the database (`tetto.db` and its write-ahead log) and the settings file, an allowlist (the family's rule, Passo's ADR 0007). The widgets' file stays out: widget ids are renewed by a restore.
+- **Android's backup** (`data_extraction_rules.xml`, cloud copy and device transfer): the database (`tetto.db` and its write-ahead log) and the settings file, an allowlist (the family's rule, Passo's ADR 0007). The widgets' file stays out: widget ids are renewed by a restore. The cloud copy is made only when it can be encrypted, that is with a screen lock (`disableIfNoEncryptionCapabilities`; owner, 26 Dec 2026).
 - **The backup file** (`BackupCodec`, `:core:domain`, kotlinx.serialization over DTOs kept apart from the model; `docs/adr/0004-your-data.md`): JSON, indented, `format: "tetto-backup"`, `version: 1`; the app's version, the zone and the instant it was written; the currency's code and its `decimals` where it was written; the settings the reader chose (month start, week start, appearance and the caps' layout, the reminder); `weekInForce`, the week the open weekly periods were made by (owner, 6 Nov 2026; absent in an older file, where the restoring phone's week stands in); the caps in the reader's order, each holding every spend and every closed line, and a one-off's `endExclusive` (Phase 6b: an added field, `version` stays 1; a one-off without its end, an end on another kind, one starting after its end or holding a reserve is damaged). Dates ISO, instants epoch milliseconds, amounts minor units. No ids, and nothing of one phone's (the first run's flag, the asked permission, the first-day tip seen). A file cut short is **damaged**; a newer version asks for an **update**; anything else is **not a Tetto backup**. Read whole and checked before anything is written: strict where a value decides a figure or a period (an amount, a date, a kind, the month or week start, the week in force, a spend or a closed line after the open period, a closed period twice, figures too large to sum, a cap's amount or a spend the numpad could not type back), lenient where a default cannot mislead (an unknown icon is "other", an unknown palette the default, a file without the caps' layout the tiles). A file whose decimals for its currency are not this phone's is rescaled as a change of currency would be (§4.1).
 - **A restore replaces** this phone's caps, spends and closed periods, and its settings with the backup's, after a confirmation that says when and by which Tetto the file was written, its caps by name, and what it replaces: on a new phone there is nothing to merge with, and a merge of two sets of caps would double them. (Passo merges because a new phone has already counted steps by itself; Tetto has no data it did not get from the reader.) The settings come with the caps because the open periods were made by the backup's week and month starts. Under the caps' one lock: the settings, then one transaction (the old caps out, the backup's in, the catch-up); a transaction that fails puts the settings back (`BackupRepository.restore`).
 - **The CSV** (`CsvExport`, pure): one row per spend of every period, oldest first, a header row of fixed English identifiers (`date,time,cap,amount,currency,period_start,period_end`), ISO dates and 24-hour times in the phone's zone, the cap's name (never a formula), the amount in the currency's major unit with a dot, the currency's code, the period's first and last day; RFC 4180, UTF-8 with a byte-order mark. From the same snapshot as a backup, after the catch-up.
@@ -588,10 +588,9 @@ Both use the indexes that exist (`(cap_id, period_start)` on `spends`, the key `
 
 What is still to decide or to do, in one place, besides the steps of the phases in §11 (which keep their boxes there): a box opens here, with the reference to the log entry it comes from, and closes here, with the one that closes it. A new question is written here and asked before it is built.
 
-The boxes closed until 9 Dec 2026 are in the archive, with the log they name: until 14 Nov 2026 in [`docs/planning/01-5-to-14-nov-2026.md`](docs/planning/01-5-to-14-nov-2026.md), from 14 Nov to 9 Dec 2026 in [`docs/planning/02-14-nov-to-9-dec-2026.md`](docs/planning/02-14-nov-to-9-dec-2026.md). «The log» in a box below names an entry there (by its date), unless it is dated after the second archive (the log below). Reread on 9 Dec 2026, at the 1.0.0 release: five boxes stay open, none of them for 1.0.
+The boxes closed until 9 Dec 2026 are in the archive, with the log they name: until 14 Nov 2026 in [`docs/planning/01-5-to-14-nov-2026.md`](docs/planning/01-5-to-14-nov-2026.md), from 14 Nov to 9 Dec 2026 in [`docs/planning/02-14-nov-to-9-dec-2026.md`](docs/planning/02-14-nov-to-9-dec-2026.md). «The log» in a box below names an entry there (by its date), unless it is dated after the second archive (the log below). Reread on 9 Dec 2026, at the 1.0.0 release: five boxes stayed open, none of them for 1.0.
 
 - [ ] **«In words» drawn blank the first time it was placed** (the log, «The owner's four requests from the phone»): the cause is not found; the card now logs the reason under `TettoWidget` and says it could not be drawn. If it comes back: the card removed and placed again, then `adb logcat -d -s TettoWidget:* GlanceAppWidget:*`. Owner, 9 Dec 2026: not seen again since; to evaluate (the log, «Phase 7: 1.0.0, ready to tag»).
-- [ ] **Approved after the review, to build** (the log, «Two features from the review»; owner, 6 Nov 2026): ~~the one-off cap, the hidden amounts and the lock, §11 Phase 6b~~ (built: the log, 7 Nov 2026); **an automatic backup into a folder the reader picks** (written when Tetto is opened and the last is a week old, never in the background), in a session of its own.
 - [ ] **To evaluate, not planned**: a period of two weeks, for a fortnightly pay.
 - [ ] **To propose: a change of currency that leaves refunds above their spends** (the log, 7 Nov 2026, «The third review»): each spend is rescaled on its own (`Rescale`, half up), so two €1.40 spends become ¥1 each and a €2.80 refund ¥3; the period goes below nothing and a later ¥1 is swallowed. Found, not built: the fix is a choice (rescale a period's refunds against its spends, or hold them to them), to ask. Owner, 9 Dec 2026: a rare case, to analyse in future (the log, «Phase 7: 1.0.0, ready to tag»).
 - [ ] **Later, not scheduled: «Erase older spends»** (owner, 7 Nov 2026), §11 «Later — Erasing older spends», to build after 1.0 in a session of its own.
@@ -740,3 +739,19 @@ One run more was left red on 15 Nov on the Android image Robolectric downloads f
 **Tests.** `GlanceFitTest`: every cell from 40 to 119 dp wide has its plan, with the sentence and without. `WidgetFitTest`: both cards drawn at 40, 57, 65 and 71 dp wide, from 40 to 293 dp tall.
 
 **Not built here.** Nothing was compiled or run on the owner's machine, at their request: the tests, lint and formatting are CI's run on the pull request.
+
+### 26 Dec 2026 — Android's cloud copy, only encrypted, and the privacy statement in fewer words (owner)
+
+**The request.** The owner asked whether Saldo's place in Android's backup should be brought to the family, and to check each app's privacy text. The backup was here already, an allowlist of the database and the settings (§5).
+
+**What was not true.** Settings said the copy is encrypted with the screen lock; a phone without one could send it as it is. `disableIfNoEncryptionCapabilities` now has no cloud copy made there. The phone-to-phone move is untouched, and the backup file stays the dependable way (ADR 0004).
+
+**The privacy statement** said twice that nothing is sent. Every fact stays: no internet, the file, Android's backup, what it holds, where it goes, what encrypts it. The guide's «Your data» is unchanged.
+
+**Tests.** `BackupRulesTest`: what the rules name, by the code's own constants, and the encryption. **Not seen here**: a backup on a phone.
+
+### 26 Dec 2026 — No automatic backup into a folder (owner)
+
+**The request.** "In Tetto invece rimuovi questa implementazione anche se è stata già approvata." The automatic backup into a folder the reader picks, approved on 6 Nov 2026 (archive 01, the log of that day, «Two features from the review») and never begun, is not built. It leaves §15's Open, «State» and VISION. The two archives name it still: they are frozen, and this entry is what changes them.
+
+**What a reader has**: Android's backup, which carries the caps and the settings by itself, and the backup file, made by hand (§5, ADR 0004).

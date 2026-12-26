@@ -23,7 +23,8 @@ one, and a file this version cannot read must never be half-written into the dat
    transfer. The names are the code's own constants (`TettoDatabase.NAME`,
    `UserPreferencesDataSource.FILE_NAME`), which say so where they are declared. The widgets'
    looks (Phase 5) stay out: they are keyed by widget ids, which a restore renews. Checked with
-   `bmgr` on the owner's phone (§11 Phase 4).
+   `bmgr` on the owner's phone (§11 Phase 4). *Amended 26 Dec 2026:* the cloud copy is made only
+   when it can be encrypted, that is with a screen lock (`disableIfNoEncryptionCapabilities`).
 2. **The backup file is JSON, versioned, readable without the app** (`BackupCodec`,
    `:core:domain`): `format: "tetto-backup"`, `version: 1`; the app's version, the zone and the
    instant it was written; `currency` (ISO 4217) and its `decimals` where it was written; the

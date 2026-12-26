@@ -17,6 +17,9 @@ All notable changes to Tetto are documented here. The format follows
   painted at the card's own pixels.
 - **«At a glance» on a very narrow cell.** On a dense home-screen grid, or with a large display
   size, a card less than 72 dp wide said it could not be drawn. It now shows its ring there too.
+- **Android's cloud copy is made only when it can be encrypted.** Without a screen lock there is
+  nothing to encrypt it with, and now no copy goes to the cloud: the settings already said it was encrypted.
+- **The privacy statement in fewer words**, with every fact it had.
 
 ## [1.0.0] - 2026-12-09
 

@@ -75,7 +75,7 @@
          backup, il ripristino, le spese per un foglio di calcolo, cancellare tutto. -->
     <string name="settings_group_data">I tuoi dati</string>
     <string name="settings_privacy_headline">Niente account, niente pubblicità, niente tracciamento.</string>
-    <string name="settings_privacy_body">Tetto non ha alcun permesso di accesso a internet, quindi non può mandare i tuoi tetti e le tue spese da nessuna parte: Tetto non invia nulla. Restano su questo telefono, e lo lasciano solo in un file che salvi tu, o nel backup di Android, se l’hai attivato, che ne tiene una copia, con le tue impostazioni, nel tuo account Google, cifrata con il blocco schermo.</string>
+    <string name="settings_privacy_body">Tetto non può usare internet e non invia nulla. I tuoi tetti e le tue spese lasciano il telefono solo in un file che salvi tu, o nel backup di Android, se l’hai attivato: una copia nel tuo account Google, con le impostazioni, cifrata con il blocco schermo.</string>
 
     <string name="settings_group_about">Informazioni</string>
     <string name="settings_version">Versione</string>
