@@ -22,7 +22,7 @@
 - **Archived**: the steps of Phases 0 to 6b and the log of 5 to 14 Nov 2026, in [`docs/planning/01-5-to-14-nov-2026.md`](docs/planning/01-5-to-14-nov-2026.md) (14 Nov 2026).
 - **Archived**: the log of 14 Nov to 9 Dec 2026, up to 1.0.0's preparation, in [`docs/planning/02-14-nov-to-9-dec-2026.md`](docs/planning/02-14-nov-to-9-dec-2026.md) (9 Dec 2026).
 - **Done**: Phase 7, the 1.0 release on GitHub (9 Dec 2026).
-- **Next**: no phase scheduled. §15's «Open» holds what is approved to build after 1.0 (the automatic backup into a folder) and what is later («Erase older spends»).
+- **Next**: no phase scheduled. §15's «Open» holds what is later («Erase older spends»).
 - **Later, and optional**: Phase 8, Google Play (§11).
 
 ---
@@ -588,10 +588,9 @@ Both use the indexes that exist (`(cap_id, period_start)` on `spends`, the key `
 
 What is still to decide or to do, in one place, besides the steps of the phases in §11 (which keep their boxes there): a box opens here, with the reference to the log entry it comes from, and closes here, with the one that closes it. A new question is written here and asked before it is built.
 
-The boxes closed until 9 Dec 2026 are in the archive, with the log they name: until 14 Nov 2026 in [`docs/planning/01-5-to-14-nov-2026.md`](docs/planning/01-5-to-14-nov-2026.md), from 14 Nov to 9 Dec 2026 in [`docs/planning/02-14-nov-to-9-dec-2026.md`](docs/planning/02-14-nov-to-9-dec-2026.md). «The log» in a box below names an entry there (by its date), unless it is dated after the second archive (the log below). Reread on 9 Dec 2026, at the 1.0.0 release: five boxes stay open, none of them for 1.0.
+The boxes closed until 9 Dec 2026 are in the archive, with the log they name: until 14 Nov 2026 in [`docs/planning/01-5-to-14-nov-2026.md`](docs/planning/01-5-to-14-nov-2026.md), from 14 Nov to 9 Dec 2026 in [`docs/planning/02-14-nov-to-9-dec-2026.md`](docs/planning/02-14-nov-to-9-dec-2026.md). «The log» in a box below names an entry there (by its date), unless it is dated after the second archive (the log below). Reread on 9 Dec 2026, at the 1.0.0 release: five boxes stayed open, none of them for 1.0.
 
 - [ ] **«In words» drawn blank the first time it was placed** (the log, «The owner's four requests from the phone»): the cause is not found; the card now logs the reason under `TettoWidget` and says it could not be drawn. If it comes back: the card removed and placed again, then `adb logcat -d -s TettoWidget:* GlanceAppWidget:*`. Owner, 9 Dec 2026: not seen again since; to evaluate (the log, «Phase 7: 1.0.0, ready to tag»).
-- [ ] **Approved after the review, to build** (the log, «Two features from the review»; owner, 6 Nov 2026): ~~the one-off cap, the hidden amounts and the lock, §11 Phase 6b~~ (built: the log, 7 Nov 2026); **an automatic backup into a folder the reader picks** (written when Tetto is opened and the last is a week old, never in the background), in a session of its own.
 - [ ] **To evaluate, not planned**: a period of two weeks, for a fortnightly pay.
 - [ ] **To propose: a change of currency that leaves refunds above their spends** (the log, 7 Nov 2026, «The third review»): each spend is rescaled on its own (`Rescale`, half up), so two €1.40 spends become ¥1 each and a €2.80 refund ¥3; the period goes below nothing and a later ¥1 is swallowed. Found, not built: the fix is a choice (rescale a period's refunds against its spends, or hold them to them), to ask. Owner, 9 Dec 2026: a rare case, to analyse in future (the log, «Phase 7: 1.0.0, ready to tag»).
 - [ ] **Later, not scheduled: «Erase older spends»** (owner, 7 Nov 2026), §11 «Later — Erasing older spends», to build after 1.0 in a session of its own.
@@ -750,3 +749,9 @@ One run more was left red on 15 Nov on the Android image Robolectric downloads f
 **The privacy statement** said twice that nothing is sent. Every fact stays: no internet, the file, Android's backup, what it holds, where it goes, what encrypts it. The guide's «Your data» is unchanged.
 
 **Tests.** `BackupRulesTest`: what the rules name, by the code's own constants, and the encryption. **Not seen here**: a backup on a phone.
+
+### 26 Dec 2026 — No automatic backup into a folder (owner)
+
+**The request.** "In Tetto invece rimuovi questa implementazione anche se è stata già approvata." The automatic backup into a folder the reader picks, approved on 6 Nov 2026 (archive 01, the log of that day, «Two features from the review») and never begun, is not built. It leaves §15's Open, «State» and VISION. The two archives name it still: they are frozen, and this entry is what changes them.
+
+**What a reader has**: Android's backup, which carries the caps and the settings by itself, and the backup file, made by hand (§5, ADR 0004).

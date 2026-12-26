@@ -325,14 +325,6 @@ app, here the ring, and it comes first; the other card is «List». Until then t
 - A PIN of Tetto's own (the lock is the phone's: Phase 6b); Wear OS; a tablet layout beyond the
   family's centred column; ads, analytics, crash reporting over the network.
 
-### After 1.0: approved, to build (owner, 6 Nov 2026)
-
-- ~~A one-off cap, hidden amounts on a card, the app lock~~: built in Phase 6b (above, in their
-  sections).
-- An automatic backup into a folder the reader picks once (the Storage Access Framework, no
-  permission): written when Tetto is opened and the last one is a week old, never in the
-  background.
-
 ### Possible post-1.0 ideas (not committed)
 
 - A period of two weeks, for a fortnightly pay (to evaluate: common in the US, the UK and Canada,
